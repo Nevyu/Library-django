@@ -1,0 +1,12 @@
+{% load static %}
+<li class="lili">
+    <a href="{% if msg.author.username %}{% url 'user_profile' msg.author.username %}{% else %}#{% endif %}">
+        <img class="user_img" src="{% if msg.author.image %}{{ msg.author.image.url }}{% else %}{% static 'main/img/ant.png' %}{% endif %}">
+    </a>
+    <div class="message-content">
+        <span style="color:#fff;" class="username1">{{ msg.author }}:</span>
+        <span style="color:#fff;" class="body1">{{ msg.body }}</span>
+    </div>
+</li>
+
+

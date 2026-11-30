@@ -1,0 +1,22 @@
+{% extends "main/layout.html" %}
+
+{% block content %}
+<h2>Результаты поиска для: "{{ query }}"</h2>
+
+{% if {{me}}==1 %}
+  {% if books %}
+      <ul>
+          {% for book in books %}
+              <li>
+                  <img src="{{ book.image.url }}" width="100">
+                  <a href="{% url 'book_detail' book.id %}">{{ book.title }}</a>
+              </li>
+          {% endfor %}
+      </ul>
+  {% else %}
+      <p>Ничего не найдено.</p>
+  {% endif %}
+
+  <a href="{% url 'basket' %}">🔙 Вернуться к книгам</a>
+{% endif %}
+{% endblock %}

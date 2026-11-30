@@ -1,0 +1,34 @@
+{% extends 'main/layout.html' %}
+{%load static %}
+{% block title %}Add blog{% endblock %}
+{% block heads %}
+      <link rel="stylesheet" href="{% static 'main/css/des.css' %}">
+{% endblock %}
+{% block content %}
+<div class="add_blogs">
+    <h1>
+        <img src="{% static 'main/img/blink60.gif' %}" width="208px" height="40px" style="margin-bottom:10px;">
+        Add your blog
+    </h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="left-side">
+            {{form.title}}
+            {{form.genre}}
+            <img src="{% static 'main/img/gif41.gif' %}" width="300px" height="100px">
+        </div>
+        <div class="right-side">
+            {{form.text}}
+            {{form.image}}
+        </div>
+        <img src="{% static 'main/img/div31.gif' %}" width="670px" height="100px">
+        <span style="color:#f6eddd">
+            {{ error }}
+        </span><br>
+        <button id="buter" class="btn btn-success" type="submit">
+            Add blog
+            <img src="{% static 'main/img/pixel180.gif' %}" width="20px" height="20px" style="margin-bottom:10px;">
+        </button>
+    </form>
+</div>
+{% endblock %}

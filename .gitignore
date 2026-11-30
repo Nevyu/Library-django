@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+
+# Прочее
+*.log
+.env
+
+# Личные данные: база и загруженные файлы не хранятся в репозитории.
+# Демо-данные создаются командой: python manage.py seed_demo
+mytest/db.sqlite3
+mytest/media/

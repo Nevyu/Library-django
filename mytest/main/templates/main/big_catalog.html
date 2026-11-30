@@ -1,0 +1,105 @@
+{% extends 'main/layout.html' %}
+{% load static %}
+{% block heads %}
+      <link rel="stylesheet" href="{% static 'main/css/modalwindow.css' %}">
+      <link rel="stylesheet" href="{% static 'main/css/modaldelete.css' %}">
+      <link rel="stylesheet" href="{% static 'main/css/modalreviews.css' %}">
+      <link rel="stylesheet" href="{% static 'main/css/catalog_big.css' %}">
+{% endblock %}
+{% block title %}Catalog{% endblock %}
+{% block web %}
+<div class="first">
+    <img id="2" src="{% static 'main/img/antbg.jpg' %}" style="object-fit: cover; object-position: 0px -250px; display: block;background-size: cover;; /* Сдвиг вверх */" width="1800px" height="200px">
+    <span style="margin-left:10px;">Catalog</span>
+    <span style="margin-left:330px;">Here you can choose your books</span>
+</div>
+{% endblock %}
+{% block content %}
+<div class="left_side_menu">
+
+</div>
+<div class="main_books">
+
+<div id="books-container">
+    {% include "main/partials/book_list_partial.html" %}
+</div>
+
+<div id="bookModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img id="modalImg" src="" alt="Book Image">
+        <h2 id="modalTitle"></h2>
+        <p class="fdes"><strong>Genre:</strong> <span id="modalGenre"></span></p>
+        <p class="dess" ><strong>Description:</strong> <span id="modalDescription"></span></p>
+        <p class="fdes"><strong>Date:</strong> <span id="modalDate"></span></p>
+        <p class="fdes"><strong>Pages:</strong> <span id="modalPages"></span></p>
+        <p class="fdes"><strong>Uploaded by:</strong> <span id="modalUser"></span></p>
+        <a id="modalDetailsLink" href="#" class="glass-button1">View Details</a>
+    </div>
+</div>
+
+<script>
+    function openModal(image, title, genre, about, date, pages,user, bookId) {
+        document.getElementById("modalDetailsLink").href = `/book/${bookId}/`;
+        document.getElementById("modalImg").src = image;
+        document.getElementById("modalTitle").innerText = title;
+        document.getElementById("modalGenre").innerText = genre;
+        document.getElementById("modalDescription").innerText = about;
+        document.getElementById("modalDate").innerText = date;
+        document.getElementById("modalPages").innerText = pages;
+        document.getElementById("modalUser").innerText = user;
+        document.getElementById("bookModal").style.display = "block";
+        document.getElementById("bookModal").style.display = "block";
+
+        document.getElementById("bookModal").setAttribute("data-book-id", bookId);
+
+    }
+    window.addEventListener("click", function(event) {
+        const bookModal = document.getElementById("bookModal");
+        const deleteModal = document.getElementById("deleteModal");
+        const reviewsModal = document.getElementById("reviewsModal");
+
+        if (event.target === bookModal || event.target === deleteModal || event.target === reviewsModal) {
+            closeModal();
+        }
+    });
+
+    function closeModal() {
+        document.getElementById("bookModal").style.display = "none";
+        document.getElementById('deleteModal').classList.add('hidden');
+        document.getElementById('reviewsModal').style.display = 'none';
+    }
+    function toggle(element, show) {
+        let text = element.querySelector(".text");
+        let button = element.querySelector(".button");
+
+        if (text && button) {
+            text.style.display = show ? "none" : "inline-block";
+            button.style.display = show ? "inline-block" : "none";
+        }
+    }
+    // Автоматическое обновление каждые 5 минут
+setInterval(function() {
+    location.reload();
+}, 300000);
+
+
+function loadPage(page) {
+    fetch(`/reload_bookss/?page=${page}`)
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Ошибка загрузки страницы");
+        }
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById("books-container").innerHTML = data;
+        history.pushState({ page: page }, '', `?page=${page}`);
+    })
+    .catch(error => console.error("Ошибка:", error));
+}
+
+
+</script>
+
+{% endblock %}

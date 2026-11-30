@@ -1,0 +1,78 @@
+#deleteModal {
+    position: absolute;
+    z-index: 1002;
+    width: 50%; /* Уменьшил ширину */
+    top:200px;
+    left:300px;
+    height: auto; /* Делаем высоту динамической */
+    padding: 20px;
+    border-radius: 10px;
+}
+#modaldelete p{
+    text-align: justify; /* Justifies paragraph text */
+    text-justify: inter-word;
+    line-height: 1.6;
+    color:#fdfff5;
+    font-family:Courier New;
+    font-size:20px;
+}
+#modaldelete{
+    max-height: 80vh; /* Ограничение по высоте */
+    overflow-y: auto;  /* Включение прокрутки */
+        background: url('/static/main/img/modalbg.png') no-repeat center center;
+        filter: contrast(100%) brightness(80%) saturate(100%);
+        background-size: cover; /* Масштабирование изображения */
+        margin: 10% auto;
+        padding: 20px;
+        border-radius: 10px;
+        width: 90%; /* Относительный размер */
+        max-width: 800px; /* Ограничение максимальной ширины */
+        position: relative;
+        color:#fdfff5;
+    }
+#deleteModal #modalTitle{
+    color:#fdfff5;
+    font-size:15px;
+    word-wrap: break-word;  /* Перенос длинных слов */
+    width:90%;
+    max-width:200px;
+}
+#deleteModal .fdes{
+    color:#fdfff5;
+    word-wrap: break-word;  /* Перенос длинных слов */
+    width:90%;
+    max-width:200px;
+}
+#deleteModal .dess{
+    color:#fdfff5;
+    width:60%;
+    position:absolute;
+    left:270px;
+    top:70px;
+    max-width: 700px;  /* Максимальная ширина параграфа */
+    word-wrap: break-word;  /* Перенос длинных слов */
+     }
+#deleteModal .close {
+    color:#fdfff5;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+}
+#deleteModal .button1 {
+            margin-top:5px;
+            display: none;
+            padding: 8px 15px;
+            font-size: 16px;
+            background-color: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+            border-radius:40px;
+        }
+#deleteModal .button:hover {
+            background-color: #cd5b45;
+        }

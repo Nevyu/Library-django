@@ -1,0 +1,192 @@
+#h1{
+    float: left;
+    color: #f6eddd;
+    margin-top: 50px;
+    text-align: center;
+    width: 100%;
+    font-family:Courier New;
+    font-color:White;
+}
+#p1{
+    float: left;
+    color: #f6eddd;
+    margin-top: 10px;
+    text-align: center;
+    width: 100%;
+    font-family:Courier New;
+    font-color:White;
+    font-size:20px;
+}
+.basket{
+    width:1200px;
+    height:540px;
+}
+.basket p{
+    font-size:20px;
+    color:white;
+}
+.basket a{
+    color:white;
+    text-decoration: none;
+}
+.basket a:hover{
+    color:green;
+    text-decoration: none;
+}
+.horizontal{
+        display: flex; /* Располагает элементы в ряд */
+        overflow-x: auto; /* Добавляет горизонтальную прокрутку */
+        white-space: nowrap; /* Предотвращает перенос элементов */
+        list-style: none; /* Убирает маркеры списка */
+}
+.horizontal li{
+    flex: 0 0 auto; /* Запрещает изменение размера элементов */
+    margin-left:50px;
+}
+.horizontal img{
+    border-radius:20px;
+     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+.ps{
+    text-align:center;
+}
+.button {
+    display: block; /* Показываем кнопку */
+}
+
+.downside{
+  position: relative;
+  background-opacity:10%;
+  background-image: url('/static/main/img/1618375545.rhyu_showdownpost.png'); /* Path to your background image */
+  background-size: cover;
+  background-position: center;
+  padding: 30px;
+  gap: 0px; /* Space between text and image */
+  max-width: 1160px;
+  height:300px;
+  border-radius: 15px;
+}
+
+/* Общие стили формы поиска */
+.search-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 50px;
+    width: 30%;
+    background: rgba(255, 245, 238,0.2);
+    padding: 10px;
+    border-radius: 30px;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.6);
+}
+
+/* Поле ввода */
+.search-input {
+    flex: 1;
+    padding: 10px 15px;
+    font-size: 16px;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.1);
+    border: none;
+    border-radius: 20px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Кнопка поиска */
+.search-button {
+    margin-left: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #fff;
+    background: black;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+.search-button:hover {
+    color: Black;
+    background: White;
+}
+
+/* Анимация при фокусе на ввод */
+.search-input:focus {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Контейнер переключателя */
+.toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1e1e1e;
+    padding: 8px 16px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Сам переключатель */
+.toggle {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+/* Скрываем стандартный чекбокс */
+.toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Слайдер */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #444;
+    transition: 0.4s;
+    border-radius: 24px;
+}
+
+/* Двигающийся круг внутри */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #fff;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+/* Когда включен */
+input:checked + .slider {
+    background-color: #d33a2c;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* Текст состояния */
+#status {
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+

@@ -1,0 +1,120 @@
+{% extends 'main/layout.html' %}
+{%load static %}
+{% block title %}Add book{% endblock %}
+{% block heads %}
+      <link rel="stylesheet" href="{% static 'main/css/add_book.css' %}">
+{% endblock %}
+{% block web %}
+<div class="first">
+    <img id="2" src="{% static 'main/img/antbg.jpg' %}" style="object-fit: cover; object-position: 0px -130px; display: block;background-size: cover;; /* Сдвиг вверх */" width="1200px" height="200px">
+    <span style="margin-left:10px;">Catalog</span>
+    <span style="margin-left:330px;">Add your book</span>
+</div>
+{% endblock %}
+{% block content %}
+<div class="add_blogs">
+    <h1>
+         Add your book
+    </h1>
+    <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="form-container">
+        <div class="left-side">
+            <label class="custom-file-upload">
+                <input type="file" id="fileInput" name="image">
+                <span id="fileName" style="font-size:24px">Файл не выбран</span>
+            </label>
+        </div>
+        <div class="right-side">
+            <div class="title-genre">
+                {{ form.title }}  <!-- Заголовок -->
+                <select style="font-size: 14px;" id="category" name="category">
+                    <option value="">Choose category</option>
+                    <option value="fiction">Художественная литература</option>
+                    <option value="nonfiction">Научно-популярная литература</option>
+                  </select>
+                  <select style="font-size: 14px;" id="genre" name="genre">
+                    <option value="">   First select a category</option>
+                  </select>
+            </div>
+            <div class="description">
+                {{ form.about }}  <!-- Описание -->
+            </div>
+            <div class="pages">
+                {{ form.pages }}  <!-- Количество страниц -->
+                <button class="buter" type="submit">Add book</button>
+                {% if error %}
+                    <div class="error">{{ error }}</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</form>
+
+</div>
+<script>
+    document.getElementById("fileInput").addEventListener("change", function() {
+        if (this.files.length > 0) {
+            document.getElementById("fileName").textContent = "Выбрано";
+        } else {
+            document.getElementById("fileName").textContent = "Файл не выбран";
+        }
+    });
+</script>
+<script>
+    const genres = {
+      fiction: [
+        ['fantasy', 'Фэнтези'],
+        ['sci-fi', 'Научная фантастика'],
+        ['detective', 'Детектив'],
+        ['thriller', 'Триллер'],
+        ['horror', 'Ужасы'],
+        ['romance', 'Любовный роман'],
+        ['historical', 'Исторический роман'],
+        ['adventure', 'Приключения'],
+        ['military', 'Военная проза'],
+        ['psychological', 'Психологическая проза'],
+        ['satire', 'Сатира / юмор'],
+        ['magic_realism', 'Магический реализм'],
+        ['realism', 'Реализм / натурализм']
+      ],
+      nonfiction: [
+        ['biography', 'Биографии'],
+        ['memoir', 'Мемуары'],
+        ['history', 'История'],
+        ['psychology', 'Психология'],
+        ['philosophy', 'Философия'],
+        ['science', 'Наука'],
+        ['self_help', 'Саморазвитие'],
+        ['economics', 'Экономика / бизнес'],
+        ['politics', 'Политология'],
+        ['sociology', 'Социология'],
+        ['journalism', 'Журналистика'],
+        ['religion', 'Религия'],
+        ['travel', 'Путешествия'],
+        ['art', 'Искусство'],
+        ['cooking', 'Кулинария'],
+        ['health', 'Здоровье'],
+        ['education', 'Образование']
+      ]
+    };
+
+    document.getElementById('category').addEventListener('change', function () {
+      const category = this.value;
+      const genreSelect = document.getElementById('genre');
+      genreSelect.innerHTML = '';
+
+      if (!category || !genres[category]) {
+        genreSelect.innerHTML = '<option value="">-- Сначала выберите категорию --</option>';
+        return;
+      }
+
+      genres[category].forEach(function ([value, label]) {
+        const option = document.createElement('option');
+        option.value = label;
+        option.textContent = label;
+        genreSelect.appendChild(option);
+      });
+    });
+  </script>
+{% endblock %}

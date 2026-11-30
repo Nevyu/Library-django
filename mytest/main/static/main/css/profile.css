@@ -1,0 +1,611 @@
+@font-face {
+  font-family: 'Childhood';
+  src: url('/static/fonts/ChildhoodBold.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+::-webkit-scrollbar {
+    width: 10px !important; /* Ширина скроллбара */
+    height: 5px !important; /* Высота скроллбара (для горизонтального) */
+}
+::-webkit-scrollbar-thumb {
+    background: rgb(255,255,255,0.7) !important; /* Цвет ползунка */
+    border-radius: 1px !important; /* Закругленные края */
+    filter: drop-shadow(0px 0px 20px rgba(159, 166, 255, 0.458));
+}
+.big{
+    margin-left:-15px;
+    width:1200px;
+}
+.blogs{
+    align-items: center;
+    justify-content: center;
+    display:flex;
+    flex-wrap: wrap;
+    float:left;
+    width:650px;
+    background-size: cover; /* Чтобы изображение занимало весь блок */
+    background-position: center;
+    background:url('/static/main/img/a7824a318ac14d1d282f14f4c0a94a73bda155a2.gifv');
+    padding: 20px;
+    filter: brightness(70%);
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border:1px solid white;
+}
+.blogs img{
+    display:block;
+    float:right;
+    padding:30px;
+    position:relative;
+}
+.blogs p {
+    width: 100%;
+    padding: 10px;
+    max-height: 200px; /* Ограничение высоты */
+    color: white !important;
+    font-size: 20px;
+    border: 3px solid rgb(255,255,255,0.7);
+    border-radius:16px;
+    overflow: hidden; /* Скрываем лишний текст */
+    transition: max-height 1s ease-in-out; /* Плавное изменение высоты */
+    word-wrap: break-word;
+    white-space: normal;
+}
+.expanded {
+    max-height: 1000px !important; /* Увеличиваем высоту (можно поставить auto, но лучше фиксированную) */
+    overflow: visible;
+}
+.blogs h3{
+    font-family: 'MS PGothic';
+    color:white !important;
+    text-shadow: 0px 0px 5px rgba(255, 216, 216, 0.644);
+    font-size:15px;
+}
+.blogs h4{
+    font-family: 'MS PGothic';
+    color:White !important;
+    text-shadow: 0px 0px 5px rgba(255, 216, 216, 0.644);
+    font-size:15px;
+}
+.blogs_cont{
+    display:flex;
+        flex-direction: column; /* Элементы располагаются в столбик */
+    align-items: center;
+    margin-top:200px;
+    gap:80px;
+    max-width:1120px;
+    min-width:620px;
+}
+.profile_desk{
+    width:1150px;
+    height:600px;
+    border-bottom-right-radius: 20%;
+    filter: drop-shadow(8px 8px 5px black);
+}
+
+.blogs {
+    display: none; /* По умолчанию скрыты */
+}
+
+.blogs:first-child, .blogs:nth-child(2), .blogs:nth-child(3) {
+    display: block; /* Первые три видны */
+}
+#btn2{
+    text-align:center;
+}
+#btn2,#loadMore {
+    background-color: rgba(255, 255, 255, 0.4);
+    color: Black; /* Белый текст */
+    font-size: 1rem; /* Размер текста */
+    padding: 10px 15px; /* Отступы */
+    border: none; /* Без рамки */
+    border-radius: 5px; /* Закругленные углы */
+    cursor: pointer; /* Указатель мыши */
+    transition: background-color 0.3s ease; /* Плавный переход цвета */
+}
+.about_img{
+    margin-left:50px;
+    display:flex;
+    width:1200px;
+    justify-content: flex-start; /* Выравнивание по левому краю */
+    align-items: flex-start; /* Выравнивание по верхнему краю */
+}
+.profile_img{
+    width:610px;
+    height:400px;
+    display: inline-flex;
+    overflow:hidden;
+}
+img {
+  user-select: none;
+}
+#img1{
+    z-index:2;
+}
+#img2{
+    position:relative;
+    z-index:1;
+    left:600px;
+    cursor: pointer;
+    transition: 2s ease;
+ }
+#img2:hover{
+    content: url("/static/main/img/disk2.png");
+}
+#trash{
+    position: relative;
+    left:0px;
+    height:400px;
+    width:1800px;
+    overflow:hidden;
+}
+#disks{
+    position:relative;
+    left:-800px;
+    transition:3s ease;
+}
+#film {
+    width: 100%; /* Занимает всю ширину диска */
+    height: 100%; /* Занимает всю высоту диска */
+    position: absolute;
+    display: flex;
+    top: 0;
+    left:-70px; /* Плёнка скрыта вначале */
+    z-index: 0;
+    transition: 4s ease;
+}
+#film img{
+    overflow: hidden;
+    margin: 0 10px;
+}
+/* Основные стили для формы */
+form .me {
+    width: 700px; /* Ширина формы */
+    height: 300px; /* Высота формы */
+    margin: 0 auto;
+    padding: 20px;
+    background: url("/static/main/img/cat_bg.jpg");
+    background-size:cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Распределение пространства */
+}
+.mainpage{
+    min-height: 100vh;  /* Минимальная высота = 100% экрана */
+    background-color: rgb(239, 248, 226);
+    filter: contrast(130%) brightness(110%) saturate(100%);
+    border-left: 2px solid white;  /* Граница только слева */
+    border-right: 2px solid white; /* Граница только справа */
+    max-width:1200px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+#span_pr{
+    font-size:20px;
+    font-weight:bold;
+    color:white;
+    font-family: "MS PGothic", sans-serif;
+}
+/* Стили для контейнера с полями */
+.info_1 {
+    display: flex;
+    flex-wrap: wrap; /* Перенос элементов на новую строку, если не хватает места */
+    gap: 15px;
+}
+
+/* Стили для каждого блока с полем */
+.inf11, .inf12, .inf13, .inf14, .pic_pro {
+    flex: 1 1 45%; /* Каждый блок занимает 45% ширины, чтобы поместилось два блока в строку */
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Стили для меток */
+label {
+    font-weight: bold;
+    color: white;
+}
+
+/* Стили для полей ввода */
+input[type="text"], input[type="email"], input[type="file"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus, input[type="email"]:focus, input[type="file"]:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* Стили для кнопки */
+button#but {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    align-self: flex-end; /* Кнопка выравнивается по правому краю */
+}
+
+button#but:hover {
+    background-color: #0056b3;
+}
+
+/* Стили для загрузки файла */
+.pic_pro input[type="file"] {
+    padding: 5px;
+}
+
+/* Стили для текста метки файла */
+.custom-file-label {
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border-radius: 5px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.custom-file-label:hover {
+    background-color: #0056b3;
+}
+.btn-primary {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #275214; /* Синий фон */
+    border: none;
+    border-radius: 8px; /* Закругленные углы */
+    box-shadow: inset 0 4px 6px rgba(0, 0, 0, 0.1); /* Легкая тень */
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease; /* Плавный переход */
+}
+
+.btn-primary:hover {
+    background-color: #1c3b0e; /* Более темный цвет при наведении */
+    box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.15); /* Усиленная тень */
+    transform: translateY(+2px); /* Поднимается чуть вверх */
+}
+
+.btn-primary:active {
+    background-color: #0b1705; /* Самый темный цвет при нажатии */
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.1); /* Меньшая тень */
+    transform: translateY(2px); /* Чуть опускается */
+}
+.hello{
+    margin-top:100px;
+}
+.basket p{
+    font-size:20px;
+    color:white;
+}
+.basket a{
+    color:white;
+    text-decoration: none;
+}
+.basket a:hover{
+    color:green;
+    text-decoration: none;
+}
+
+:root {
+  --size: 150px; /* Установим стандартный размер для элементов */
+  --blur: 16px;  /* Размытие для свечения */
+  --box-blur: 10px;
+  --glow: rgba(255, 255, 255, 0.5); /* Цвет свечения по умолчанию */
+}
+
+#hello1{
+    display: flex;
+    border-radius:10px;
+    justify-content: center;
+    align-items: center;
+}
+#pixel2{
+    filter: drop-shadow(0px 0px 90px rgba(121, 107, 255, 0.989));
+    filter: drop-shadow(0px 0px 65px rgba(159, 166, 255, 0.858));
+}
+#h1{
+    color: #f6eddd;
+    margin-top: 50px;
+    text-align: center;
+    width: 100%;
+    font-family: 'MS PGothic';
+    font-color:White;
+    text-shadow: 0px 0px 5px rgba(255, 216, 216, 0.644);
+}
+#p1{
+    float: left;
+    color: #f6eddd;
+    margin-top: 10px;
+    text-align: center;
+    width: 100%;
+    font-family:Courier New;
+    font-color:White;
+    font-size:40px;
+}
+
+
+.horizontal{
+        display: flex; /* Располагает элементы в ряд */
+        overflow-x: auto; /* Добавляет горизонтальную прокрутку */
+        white-space: nowrap; /* Предотвращает перенос элементов */
+        list-style: none; /* Убирает маркеры списка */
+}
+.horizontal li{
+    flex: 0 0 auto; /* Запрещает изменение размера элементов */
+    margin-left:50px;
+}
+.horizontal img{
+    border-radius:20px;
+     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+.ps{
+    text-align:center;
+}
+.gas {
+  --glow: rgba(255, 255, 255, 0.75); /* Добавим немного яркости */
+  align-items: center;
+  border-radius: 1px;
+  border: 1px solid currentColor;
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.15), /* Внутренние "стеклянные" эффекты */
+    0 0 var(--box-blur) var(--glow),   /* Внешнее свечение */
+    inset 0 0 var(--box-blur) var(--glow); /* Внутреннее свечение */
+  color: var(--color, white);
+  display: inline-flex;
+  flex-direction: column;
+  font-family: system-ui, sans-serif;
+  height: var(--size);
+  justify-content: space-around;
+  padding: 1rem;
+  width: var(--size);
+}
+
+.gas .symbol {
+  font-size: 4rem;
+  font-family: 'Neon Glow';
+  text-shadow: 0 0 var(--blur) var(--glow); /* Свечение для текста */
+}
+
+.gas.he { --color: #FFFFFF; --glow: #FCEAAC; }
+.gas.ne { --color: #FDA802; --glow: #FDA802; }
+.gas.ar { --color: #E555C7; --glow: #E555C7; }
+.gas.kr { --color: #B7E7F7; --glow: #B7E7F7; }
+.gas.xe { --color: #C4C4C6; --glow: #C4C4C6; }
+
+#uName{
+    font-weight: bold;
+    font-size:200px;
+    color: rgba(255, 248, 248, 0.7);
+    text-shadow: 1px 1px 0px rgba(130, 122, 122, 0.7), -1px -1px 0px rgba(255, 255, 255, 0.7), -1px 1px 0px rgba(255, 255, 255, 0.7), 1px -1px 0px rgba(255, 255, 255, 0.7), 0px 0px 15px rgb(255, 216, 216);
+    filter: drop-shadow(0px 0px 65px rgba(121, 107, 255, 0.689));
+    filter: drop-shadow(0px 0px 65px rgba(159, 166, 255, 0.858));
+    font-family: 'Childhood';
+}
+.basket_{
+    display: flex;
+    flex-direction:row;
+    background-size: cover;
+    display: flex;
+    flex-wrap: wrap; /* Позволяет перенос элементов на новую строку */
+    justify-content: flex-start; /* Выравнивание по левому краю */
+    align-items: flex-start; /* Выравнивание по верхнему краю */
+    width: 600px; /* Ширина блока */
+    height: 400px; /* Высота блока */
+    overflow: hidden; /* Ограничиваем область */
+    padding: 0,1x;
+}
+.basket_ img {
+    width: 98px; /* Ширина изображения */
+    height: 144px; /* Высота изображения */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+
+.search-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 50px;
+    width: 30%;
+    background: rgba(255, 245, 238,0.2);
+    padding: 10px;
+    border-radius: 30px;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.6);
+}
+
+/* Поле ввода */
+.search-input {
+    flex: 1;
+    padding: 10px 15px;
+    font-size: 16px;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.1);
+    border: none;
+    border-radius: 20px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Кнопка поиска */
+.search-button {
+    margin-left: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #fff;
+    background: black;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+.search-button:hover {
+    color: Black;
+    background: White;
+}
+
+/* Анимация при фокусе на ввод */
+.search-input:focus {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.5);
+}
+/* Контейнер переключателя */
+.toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1e1e1e;
+    padding: 8px 16px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Сам переключатель */
+.toggle {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+/* Скрываем стандартный чекбокс */
+.toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Слайдер */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #444;
+    transition: 0.4s;
+    border-radius: 24px;
+}
+
+/* Двигающийся круг внутри */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #fff;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+/* Когда включен */
+input:checked + .slider {
+    background-color: #d33a2c;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* Текст состояния */
+#status {
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+}/* Контейнер переключателя */
+.toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1e1e1e;
+    padding: 8px 16px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Сам переключатель */
+.toggle {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+/* Скрываем стандартный чекбокс */
+.toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Слайдер */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #444;
+    transition: 0.4s;
+    border-radius: 24px;
+}
+
+/* Двигающийся круг внутри */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #fff;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+/* Когда включен */
+input:checked + .slider {
+    background-color: #d33a2c;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* Текст состояния */
+#status {
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.find{
+    margin-top:300px;
+}

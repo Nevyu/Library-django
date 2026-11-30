@@ -1,0 +1,90 @@
+.cardd {
+    display:block;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Легкая тень */
+    padding: 20px;
+    filter: brightness(70%);
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border:1px solid white;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+.cardd label,h4,span{
+    color: white !important;
+    font-size: 15px;
+    font-family: "MS PGothic", sans-serif;
+}
+/* Заголовок формы */
+.card-header {
+    background-color: #007bff; /* Синий фон */
+    color: white; /* Белый текст */
+    font-size: 1.5rem; /* Размер текста */
+    padding: 15px;
+    text-align: center;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+/* Элементы формы */
+.form-group label {
+    font-weight: bold; /* Жирный текст для меток */
+    margin-bottom: 5px;
+    display: block;
+    color: #333; /* Темный текст */
+}
+
+.form-control {
+    width: 100%; /* Полная ширина поля */
+    padding: 10px; /* Внутренние отступы */
+    font-size: 1rem; /* Размер текста */
+    border: 1px solid #ccc; /* Светло-серая рамка */
+    border-radius: 5px; /* Закругленные углы */
+    box-sizing: border-box;
+}
+
+.form-control:focus {
+    border-color: #007bff; /* Синий цвет рамки при фокусе */
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); /* Синее свечение */
+    outline: none;
+}
+form input[type="text"],
+form input[type="password"],
+form input[type="email"],
+form select,
+form textarea {
+    background-color: rgba(150, 0, 120, 0.3);
+    color:white;
+    width: 100%;               /* Полная ширина */
+    padding: 10px;             /* Внутренний отступ */
+    border: 1px solid #ccc;    /* Граница */
+    border-radius: 4px;        /* Закругленные углы */
+    font-size: 14px;           /* Размер текста */
+}
+/* Кнопка отправки */
+form,button[type="submit"] {
+    background-color: rgba(150, 0, 120, 0.4);
+    color: white; /* Белый текст */
+    font-size: 1rem; /* Размер текста */
+    padding: 10px 15px; /* Отступы */
+    border: none; /* Без рамки */
+    border-radius: 5px; /* Закругленные углы */
+    cursor: pointer; /* Указатель мыши */
+    transition: background-color 0.3s ease; /* Плавный переход цвета */
+}
+
+button[type="submit"]:hover {
+    background-color: rgba(190, 0, 120, 0.8);
+}
+
+/* Отступы между элементами формы */
+.form-group {
+    margin-bottom: 15px; /* Отступ снизу */
+}
+
+/* Центрирование формы */
+.container {
+    margin-top: 50px; /* Отступ сверху */
+    max-width: 600px; /* Ограничение ширины */
+    padding: 20px;
+}

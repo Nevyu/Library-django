@@ -1,0 +1,43 @@
+{% load static %}
+<div class="books_">
+            {% for book in books %}
+                <div class='book-item' style="text-align: center">
+                    {% if request.user.is_authenticated and request.user.is_superuser or request.user.s_moderator %}
+                            <form action="{% url 'delete_book' book.id %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit">Delete</button>
+                            </form>
+                        {% endif %}
+                    <img class="img_b" src="{{ book.image.url }}" width="78" height="124" style="margin-left:10px;margin-top:10px"
+                         onclick="openModal('{{ book.image.url }}', '{{ book.title }}', '{{ book.genre }}', '{{ book.about|escapejs }}', '{{ book.date }}', '{{ book.pages }}', '{{ book.user.username}}','{{ book.id }}')">
+                    <div class="container" onmouseover="toggle(this, true)" onmouseout="toggle(this, false)">
+                         <p class="name text">{{ book.title }}</p>
+                         <a href="{% url 'basket_add' book.id %}" class="button1 button">Add</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+<div class="buttons" style="font-family:Courier New;font-size:20px;color:White">
+            <span style="font-weight:bolder;position:relative;width:200%;z-index:20;bottom:-60px;">Page {{ page_obj.number }} from {{ page_obj.paginator.num_pages }}</span>
+            <div style="margin-left:-10px;">
+                <img id="disk4" src="{% static 'main/img/disk4.png' %}">
+                <img id="disk3" src="{% static 'main/img/disk3.png' %}">
+                <div id='pagination' style="margin-top:-30px;">
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if num == page_obj.number or num == page_obj.number|add:-1 or num == page_obj.number|add:1 %}
+                            {% if num == page_obj.number %}
+                                <button  class="image-button active">
+                                    <img src="{% static 'main/img/disk2.png' %}" alt="Button Image">
+                                    <span class="badge">{{ num }}</span>
+                                </button>
+                            {% else %}
+                                <button class="image-button" onclick="loadPage({{ num }})">
+                                    <img src="{% static 'main/img/disk.png' %}" alt="Button Image">
+                                    <span class="badge">{{ num }}</span>
+                                </button>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>

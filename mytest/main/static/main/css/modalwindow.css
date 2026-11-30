@@ -1,0 +1,98 @@
+.modal {
+    z-index: 1000;
+    width: 100% ;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    display: none; /* скрыто по умолчанию */
+
+}
+.model-content p{
+    text-align: justify; /* Justifies paragraph text */
+    text-justify: inter-word;
+    line-height: 1.6;
+    color:#fdfff5;
+    font-family:Courier New;
+    font-size:20px;
+}
+.modal-content{
+    position: fixed !IMPORTANT; /* фиксированная позиция */
+    top: 50% !IMPORTANT;
+    left: 50% !IMPORTANT;
+    transform: translate(-50%, -50%); /* центр по вертикали и горизонтали */
+    max-height: 80vh; /* Ограничение по высоте */
+    overflow-y: auto;  /* Включение прокрутки */
+    background: url('/static/main/img/modalbg.png') no-repeat center center;
+    background-size: cover; /* Масштабирование изображения */
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%; /* Относительный размер */
+    max-width: 800px; /* Ограничение максимальной ширины */
+    position: relative;
+    color:#fdfff5;
+    }
+.modal-content #modalTitle{
+    color:#fdfff5;
+    font-size:15px;
+    word-wrap: break-word;  /* Перенос длинных слов */
+    width:90%;
+    max-width:200px;
+}
+.fdes{
+    color:#fdfff5;
+    word-wrap: break-word;  /* Перенос длинных слов */
+    width:90%;
+    max-width:200px;
+}
+.dess{
+    color:#fdfff5;
+    width:60%;
+    position:absolute;
+    left:270px;
+    top:70px;
+    max-width: 700px;  /* Максимальная ширина параграфа */
+    word-wrap: break-word;  /* Перенос длинных слов */
+     }
+.close {
+    color:#fdfff5;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+}
+.img_b {
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+.img_b:hover {
+    transform: scale(1.1);
+}
+#modalImg {
+    width: 200px;
+    height: auto;
+    margin-bottom: 10px;
+}
+.button1 {
+            margin-top:5px;
+            display: none;
+            padding: 8px 15px;
+            font-size: 16px;
+            background-color: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+            border-radius:40px;
+        }
+.button:hover {
+            background-color: #cd5b45;
+        }
+
+#modalImg{
+    width:150px;
+    height:220px;
+}

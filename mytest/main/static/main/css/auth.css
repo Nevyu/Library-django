@@ -1,0 +1,53 @@
+/* Стили для обертки формы */
+.card-body {
+    display:block;
+    padding: 40px;            /* Внутренний отступ */
+    width:1200px;
+    border-radius: 8px;       /* Закругленные углы */
+}
+#login-a{
+    color:white;
+    text-decoration: none;
+    text-decoration: none;
+}
+/* Стили для самой формы */
+form {
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center; /* Centers vertically */
+    flex-direction: column; /* Вертикальная ориентация */
+    gap: 15px;              /* Расстояние между элементами */
+    color: white;
+}
+
+/* Стили для полей ввода */
+form input[type="text"],
+form input[type="password"],
+form input[type="email"],
+form select,
+form textarea {
+    background-color: rgba(150, 0, 120, 0.4);
+    color:white !important;
+    width: 100%;               /* Полная ширина */
+    padding: 10px;             /* Внутренний отступ */
+    border: 1px solid #ccc;    /* Граница */
+    border-radius: 4px;        /* Закругленные углы */
+    font-size: 14px;           /* Размер текста */
+}
+
+/* Стили для кнопки отправки */
+form button,
+form input[type="submit"] {
+    background-color: rgba(150, 0, 120, 0.4);
+    color: white;              /* Белый текст */
+    border: none;              /* Без границы */
+    padding: 10px 15px;        /* Внутренний отступ */
+    border-radius: 14px;        /* Закругленные углы */
+    cursor: pointer;           /* Указатель при наведении */
+    font-size: 16px;           /* Размер текста */
+}
+
+form button:hover,
+form input[type="submit"]:hover {
+    background-color: rgba(190, 0, 120, 0.8);
+}

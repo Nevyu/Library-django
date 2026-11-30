@@ -1,0 +1,222 @@
+{% extends 'main/layout.html' %}
+{%load static %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block heads %}
+      <link rel="stylesheet" href="{% static 'main/css/book_detail.css' %}">
+      <link rel="stylesheet" href="{% static 'main/css/modaldelete.css' %}">
+      <style>
+
+          .star {
+              font-size: 30px;
+              color: #ccc;
+              cursor: pointer;
+          }
+          .starw {
+              font-size: 10px;
+              color: #ccc;
+          }
+          .starw.selected {
+                color: gold;
+            }
+
+
+          .star.hovered,
+          .star.selected {
+              color: gold;
+          }
+      </style>
+{% endblock %}
+
+{% block content %}
+<div class="book-detail">
+    <h1 style="width:300px;height:100px;">{{ book.title }}</h1>
+    <div style="width:500px;height:400px; display: flex;flex-wrap: wrap;">
+        <img src="{{ book.image.url }}" alt="{{ book.title }}" width="200" height="300px">
+        <div style="width:600px;height:400px;width:70%;">
+            <p>Название:{{ book.title }}</p>
+            <p>Жанр:{{ book.genre }}</p>
+            <p>Дата добавления: {{ book.date }}</p>
+            <p>Страниц: {{ book.pages }}</p>
+            <p>Добавил: {{book.user}}</p>
+            <div class="dual-rating" data-book-id="{{ book.id }}">
+                {% for i in "12345" %}
+                    <div class="star-wrapper">
+                        <!-- Золотая звезда — по ней кликают -->
+                        <span class="star user {% if user_rating and user_rating >= forloop.counter %}selected{% endif %}"
+                              data-value="{{ forloop.counter }}">&#9733;</span>
+
+                        <!-- Фиолетовая звезда — поверх, но НЕ мешает клику -->
+                        <span class="star average {% if avg_rating and avg_rating >= forloop.counter %}selected{% endif %}"
+                              style="pointer-events: none;">&#9733;</span>
+                    </div>
+                {% endfor %}
+                <p class="rating-count">({{ avg_rating }})</p>
+
+                <p style="color:gray;font-size:20px;">{{ sums }} оценок</p>
+            </div>
+            {% if user.is_authenticated %}
+                <a style="text-decoration: none;" href="{% url 'basket_add' book.id %}" class="glass-button1">Add</a>
+            {% endif %}
+            {% if request.user.is_authenticated and request.user.is_superuser or request.user.s_moderator or book.user == request.user %}
+            <button onclick="openDeleteModal({{ book.id }})" class="glass-button1">Delete book</button>
+        {% endif %}
+        </div>
+    </div>
+    <div class="des">
+        <p>Описание: {{ book.about }}</p>
+    </div>
+
+
+
+</div>
+
+<div class="below">
+{% if user.is_authenticated %}
+<div class="add_rev">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+                <div class="texts">
+
+                    <span style="color:#f6eddd">
+                        {{ error }}
+                    </span><br>
+                    {{form.text}}
+                </div>
+            <div class="add_rev_right">
+
+                <div class="selectimg">
+                    <div class="selection">
+                        {{form.category}}
+                    </div>
+                    <label class="custom-file-upload">
+                        <input type="file" id="fileInput" name="image">
+                        <span id="fileName" style="font-size:15px">Файл не выбран</span>
+                    </label>
+                </div>
+            <button id="buter" class="btn btn-success" type="submit">
+                Add review
+                <img src="{% static 'main/img/pixel180.gif' %}" width="20px" height="20px" style="margin-bottom:10px;">
+            </button>
+            </div>
+        </form>
+    </div>
+{% endif %}
+<div class="reviews">
+    {% if reviews %}
+        {% for item in reviews_with_ratings %}
+            {% with review=item.review rating=item.rating %}
+                <div class="review">
+                    <img id="user_img" src="{% if review.user.image %}{{ review.user.image.url }}{% else %}{% static 'main/img/ant.png' %}{% endif %}">
+                    <p style="margin-right:30px;"><strong><a style="font-size:20px;text-decoration: none;" id="username" href="{% url 'user_profile' review.user %}">{{ review.user.username }}</a></strong> ({{ review.created_at|date:"d M Y" }})<br>
+                        {% if rating %}
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= rating %}
+                                    <span class="starw selected">&#9733;</span>
+                                {% else %}
+                                    <span class="starw">&#9733;</span>
+                                {% endif %}
+                            {% endfor %}
+                          {% endif %}
+                    </p>
+
+                    <div class="smt">
+                        <p><em>Категория: {{ review.get_category_display }}</em></p>
+                        {% if review.image %}
+                            <img src="{{ review.image.url }}" alt="Review Image" style="object-fit:contain;width:600px;height:300px;">
+                        {% endif %}
+                        <p>{{ review.text }}</p>
+                    </div>
+                </div>
+            {% endwith %}
+    {% endfor %}
+    {% else %}
+        <h1 style="margin-top:50px;margin-left:50px;">Отзывов пока нет.</h1>
+    {% endif %}
+</div>
+</div>
+ <div id="deleteModal" class="hidden">
+        <div id="modaldelete" class="bg-white p-6 rounded-lg shadow-lg">
+            <h2 class="text-xl font-bold mb-4">Удаление книги</h2>
+            <p class="mb-4">Вы действительно хотите удалить эту книгу?</p>
+            <div style="display: flex;flex-direction: row;">
+                <button onclick="closeDeleteModal()" class="glass-button1">Отмена</button>
+                <form id="deleteForm" method="post">
+                    {% csrf_token %}
+                    {% if request.user.is_authenticated and request.user.is_superuser or request.user.s_moderator or book.user == request.user %}
+                            <form action="{% url 'delete_book' book.id %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="glass-button1">Delete</button>
+                            </form>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function () {
+    $('.star.user').on('click', function () {
+        const rating = $(this).data('value');
+        const bookId = $(this).closest('.dual-rating').data('book-id');
+
+        $.ajax({
+            url: `/submit-rating/${bookId}/`,
+            method: 'POST',
+            headers: { 'X-CSRFToken': getCookie('csrftoken') },
+            data: { rating: rating },
+            success: function (response) {
+                if (response.success) {
+                    // Обновляем класс .selected для золотых звёзд
+                    const container = $(".dual-rating[data-book-id='" + bookId + "']");
+                    container.find('.star.user').each(function () {
+                        const val = $(this).data('value');
+                        if (val <= rating) {
+                            $(this).addClass('selected');
+                        } else {
+                            $(this).removeClass('selected');
+                        }
+                    });
+
+
+                } else {
+                    alert("Не удалось сохранить рейтинг.");
+                }
+            },
+            error: function () {
+                alert("Ошибка при отправке рейтинга.");
+            }
+        });
+    });
+
+    function getCookie(name) {
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+            const [key, value] = cookie.trim().split('=');
+            if (key === name) return decodeURIComponent(value);
+        }
+        return null;
+    }
+});
+
+
+function openDeleteModal(bookId) {
+    let deleteForm = document.getElementById('deleteForm');
+    deleteForm.action = `/delete/${bookId}/`;
+    document.getElementById('deleteModal').classList.remove('hidden');
+}
+
+function closeDeleteModal() {
+    document.getElementById('deleteModal').classList.add('hidden');
+}
+
+window.addEventListener("click", function (event) {
+    const modal = document.getElementById("deleteModal");
+    if (event.target === modal) {
+        closeDeleteModal();
+    }
+});
+</script>
+{% endblock %}

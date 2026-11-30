@@ -1,0 +1,719 @@
+@keyframes scrollBackground {
+    from { background-position: 0 0; }
+    to { background-position: -200% -200%; }
+}
+html {
+    cursor: url('/static/main/img/Normal Select.png'), auto;
+    overflow-x: hidden;
+}
+iframe, a,  button{
+    cursor: url('/static/main/img/Link Select.png'), auto;
+}
+img{
+     user-select: none;
+    -moz-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+}
+body {
+    overflow-x: hidden;
+    background: url('/static/main/img/be5f6100966a03825b44ec80fdf1bfffb1d54f3c.gifv') repeat;
+    background-size: auto 20vh; /* Фон повторяется только по горизонтали */
+    animation: scrollBackground 100s linear infinite;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center; /* Центрируем сайт */
+}
+.mainpage{
+    min-height: 100vh;  /* Минимальная высота = 100% экрана */
+    background:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),  url("/static/main/img/fake_brick.png")no-repeat center center;
+    filter: contrast(130%) brightness(110%) saturate(100%);
+    border-left: 2px solid white;  /* Граница только слева */
+    border-right: 2px solid white; /* Граница только справа */
+    max-width:1200px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.secondpage{
+    display: flex;
+    flex-direction:row;
+    top:100px;
+    width:1700px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 20px;
+}
+.secondpage_de{
+    top:100px;
+    width:1700px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 20px;
+}
+.leftside{
+    background: url('/static/main/img/sunrise.jpg');
+    background-size:100%;
+    position:absolute;
+    left:10px;
+    width:300px;
+    height:400px;
+    max-height:700px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 20px;
+    border:1px solid white;
+}
+.leftside span{
+    font-size:30px;
+    font-weight:bold;
+    color:white;
+    font-family: "MS PGothic", sans-serif;
+}
+.leftside2{
+    background: url('/static/main/img/sunrise.jpg');
+    background-size:120%;
+    position:absolute;
+    top:690px;
+    left:10px;
+    width:300px;
+    height:100px;
+    max-height:700px;
+    margin: 0 auto;
+    margin-top:20px;
+    overflow: hidden;
+    padding: 20px;
+    border:1px solid white;
+}
+.leftside2 span{
+    font-size:20px;
+    font-weight:bold;
+    color:white;
+    font-family: "MS PGothic", sans-serif;
+}
+.chat{
+    background: url('/static/main/img/sunrise.jpg');
+    background-size:120%;
+    position:absolute;
+    left:885px;
+    width:300px;
+    height:510px;
+    max-height:700px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 20px;
+    border:1px solid white;
+}
+.ichat{
+    background: rgba(0, 0, 0, 0.4);
+    background-size:120%;
+    position:absolute;
+    left:7px;
+    width:287px;
+    height:450px;
+    max-height:700px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 20px;
+    border:1px solid white;
+}
+.chat span{
+    font-size:13px;
+    font-weight:bold;
+    color:white;
+    font-family: "MS PGothic", sans-serif;
+}
+.between{
+    background: url('/static/main/img/between.jpg');
+    background-size:130%;
+    background-position: -100px -120px;
+     display: block;
+    position:relative;
+     display: block;
+    position:relative;
+    width:565px;
+    height:510px;
+    max-height:700px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 20px;
+    border:1px solid white;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.News{
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    font-size:10px;
+    width:100%;
+    height: 280px; /* Ограничиваем ширину */
+}
+/* Стили списка */
+    .news-list {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* Отдельный элемент новости */
+    .news-item {
+    font-family: MS PGothic, sans-serif;;
+    font-size: 15px;
+    margin-top:20px;
+    color: #f6eddd;
+    display: black;
+        border-bottom: 1px solid #ccc; /* Разделяем новости */
+    }
+
+    .news-item:last-child {
+        border-bottom: none; /* Убираем линию у последнего элемента */
+    }
+.between span{
+    font-size:20px;
+    font-weight:bold;
+    color:white;
+    font-family: "MS PGothic", sans-serif;
+}
+.between p{
+    font-family: 'Shadows Into Light Two', cursive;
+    font-size:15px;
+    color:white;
+}
+.between li{
+    font-family: 'Shadows Into Light Two', cursive;
+    font-size:15px;
+    color:white;
+}
+.top-side{
+    background-color: Black;
+    display: flex;
+    max-width: 1200px;
+    width: 120%;
+    height:70px;
+    color: #fff;
+    align:center;
+}
+li{
+    margin-left:10px;
+    float: left;
+    display: block;
+}
+img{
+  user-select: none;
+}
+
+.bg{
+    filter: brightness(40%);
+    z-index:-1200;
+    object-fit: cover; /* Crops the image to fit the container */
+    left:-420px;
+    width: 1220px;
+    height:700px;
+    clip-path: inset(240px 0 130px 0);
+    position: absolute;
+    transform: rotate(90deg);
+}
+.first span{
+    font-size:20px;
+    color:white;
+    font-family: "MS PGothic", sans-serif;
+    width:1000px;
+}
+h1{
+    font-size: 40px;
+}
+.li{
+    font-family: MS PGothic, sans-serif;;
+    font-size: 20px;
+    margin-top:20px;
+    color: #f6eddd;
+    display: black;
+}
+ul{
+    list-style: none;
+}
+ul li:hover,ul a:hover {
+    color: #f6eddd;
+}
+a{
+    text-decoration: none;
+}
+
+.buttons{
+    width:200px;
+    color: #1c1916;
+    margin-left:180px;
+}
+main .buttons a{
+ text-decoration:none;
+}
+.alex-brush-regular {
+  font-family: "Alex Brush", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+main .home{
+    font-family: "Alex Brush", serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size:150px;
+    color:#caad8c;
+    text-align:center;
+}
+main .home_page img{
+    display:block;
+    float:right;
+    padding:30px;
+    left:850px;
+    top:100px;
+}
+.home_cont p{
+    text-align: justify; /* Justifies paragraph text */
+    text-justify: inter-word;
+    line-height: 1.6;
+    float:center;
+    color:#f6eddd;
+    font-family:Courier New;
+    top:100px;
+    left:1px;
+    font-size:20px;
+}
+.home_cont h2{
+    float:left;
+    color:#caad8c;
+    font-family:Courier New;
+    left:200px;
+    font-size:60px;
+    margin-left:1px;
+}
+.home_page{
+  position: relative;
+  background-opacity:10%;
+  background-size: cover;
+  background-position: center;
+  padding: 30px;
+  gap: 0px; /* Space between text and image */
+  max-width: 1300px;
+  height:750px;
+  margin: auto;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+/* Контейнер галереи */
+.books_ {
+    background: url('/static/main/img/bookbg.jpg');
+    background-size: cover;
+    display: flex;
+    flex-wrap: wrap; /* Позволяет перенос элементов на новую строку */
+    justify-content: flex-start; /* Выравнивание по левому краю */
+    align-items: flex-start; /* Выравнивание по верхнему краю */
+    width: 600px; /* Ширина блока */
+    height: 400px; /* Высота блока */
+    overflow: hidden; /* Ограничиваем область */
+    padding: 0,1x;
+}
+/* Контейнер галереи */
+.authors {
+    background: url('/static/main/img/catalog_right_side.jpg');
+    background-size: cover;
+    display: flex;
+    margin-left:20px;
+    margin-bottom:0px;
+    flex-wrap: wrap; /* Позволяет перенос элементов на новую строку */
+    justify-content: flex-start; /* Выравнивание по левому краю */
+    align-items: flex-start; /* Выравнивание по верхнему краю */
+    width: 500px; /* Ширина блока */
+    height: 200px; /* Высота блока */
+    overflow: hidden; /* Ограничиваем область */
+    padding: 0,1x;
+}
+.right_side_catalog{
+    display: flex;
+    flex-wrap: wrap; /* Позволяет перенос элементов на новую строку */
+    width:600px;
+}
+.book-item {
+    width: 90px; /* Ширина каждой книги */
+    height: 140px; /* Высота каждой книги */
+    margin: 5px; /* Отступы */
+    text-align: center;
+}
+.authors-container {
+    display: inline-block; /* Делаем контейнер непрерывным */
+    white-space: nowrap; /* Запрещаем перенос строк */
+
+}
+
+.author-item {
+    display: inline-block; /* Каждый автор — блок в одну линию */
+    text-align: center;
+    width: 90px; /* Ширина каждой книги */
+    height: 140px; /* Высота каждой книги */
+    margin: 5px; /* Отступы */
+}
+.books_ img {
+    width: 78px; /* Ширина изображения */
+    height: 124px; /* Высота изображения */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.books_ img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.name{
+    font-size:20px;
+    margin-left:10px;
+    margin-top:10px;
+    color:white;
+    word-wrap: break-word;  /* Перенос длинных слов */
+    width:90%;
+    max-width:70px;
+    display:inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.add_button{
+    border-radius: 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display:flex;
+    justify-content: flex-start;
+}
+.books__{
+    width:600px;
+    display: flex;
+    flex-direction:row;
+}
+.glass-button1 {
+    background: rgba(255, 0, 0, 0.2); /* Полупрозрачный фон */
+    color: white; /* Цвет текста */
+    font-size:12px;
+    width:140px;
+    padding: 12px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Полупрозрачная рамка */
+    backdrop-filter: blur(10px); /* Размытие заднего фона */
+    -webkit-backdrop-filter: blur(10px); /* Для Safari */
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.2); /* Светящаяся тень */
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+.glass-button2 {
+    background: rgba(255, 0, 0, 0.2); /* Полупрозрачный фон */
+    color: white; /* Цвет текста */
+    font-size:12px;
+    padding: 12px 24px;
+    width:140px;
+    border-bottom-right-radius: 80px 80px;
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Полупрозрачная рамка */
+    backdrop-filter: blur(10px); /* Размытие заднего фона */
+    -webkit-backdrop-filter: blur(10px); /* Для Safari */
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.2); /* Светящаяся тень */
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+.glass-button3 {
+    background: rgba(255, 0, 0, 0.2); /* Полупрозрачный фон */
+    color: white; /* Цвет текста */
+    width:220px;
+    font-size:12px;
+    padding: 12px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Полупрозрачная рамка */
+    backdrop-filter: blur(10px); /* Размытие заднего фона */
+    -webkit-backdrop-filter: blur(10px); /* Для Safari */
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.2); /* Светящаяся тень */
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+.glass-button1:hover,.glass-button2:hover,.glass-button3:hover {
+    background: rgba(255, 255, 255, 0.3); /* Чуть ярче при наведении */
+    transform: scale(1.05);
+}
+
+.glass-button1:active,.glass-button2:active {
+    background: rgba(255, 255, 255, 0.4); /* Ещё ярче при нажатии */
+    transform: scale(0.95);
+}
+.top_authors{
+    background: url('/static/main/img/first.jpg');
+    background-size: cover;
+    width:210px;
+    height:100px;
+    border-radius:15px;
+}
+.top_authors{
+    font-size:20px;
+    color:white;
+    font-family: "MS PGothic", sans-serif;
+}
+.top_books{
+    background: url('/static/main/img/diskbg.jpg');
+    background-size: cover;
+    width:270px;
+    height:100px;
+    border-radius:15px;
+}
+.authors span{
+    font-size:17px;
+    font-weight:bold;
+    color:white;
+    font-family: "MS PGothic", sans-serif;
+}
+.top_books{
+    font-size:20px;
+    font-weight:bold;
+    color:white;
+    font-family: "MS PGothic", sans-serif;
+}
+/* Полоса прокрутки (фон) */
+::-webkit-scrollbar {
+    width: 10px; /* Ширина вертикального скролла */
+    height: 10px; /* Высота горизонтального скролла */
+}
+
+/* Дорожка (фон под ползунком) */
+::-webkit-scrollbar-track {
+    background: black; /* Тёмный фон */
+    border-radius: 10px;
+}
+
+/* Сам ползунок */
+::-webkit-scrollbar-thumb {
+    background: #fdfff5; /* Градиентный цвет */
+    border-radius: 10px;
+}
+
+/* При наведении */
+::-webkit-scrollbar-thumb:hover {
+    background: white;
+}
+.image-button {
+    bottom:30px;
+    position: relative;
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.image-button img {
+    width: 60px;  /* Регулируй размер */
+    height: auto;
+    display: block;
+
+}
+
+.badge {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    color: white;
+    font-size: 7px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 50%;
+}
+#disk3{
+    border-radius:20px;
+    position:relative;
+    left:-17px;
+    bottom:25px;
+    width:220px;
+    height:80px;
+
+}
+.image-button:hover{
+    transform: translateY(10px);
+    transition: transform 1s;
+}
+.image-button:not(:hover){
+    transform: translateY(-7px);
+    transition: transform 1s;
+}
+#disk4{
+    position:relative;
+    left:-17px;
+    bottom:-40px;
+    width:220px;
+    height:40px;
+    z-index:10;
+}
+.hidden {
+    display: none;
+}
+
+
+
+.chat-container {
+   margin-left: -20px;
+    width: 270px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 42vh; /* Высота фиксируется для прокрутки */
+    justify-content: flex-end;
+}
+
+.messages {
+    max-height: 400px;
+    flex-grow: 1; /* Сообщения занимают оставшееся пространство */
+    overflow-y: auto; /* Включаем прокрутку по вертикали */
+    display: flex;
+    flex-direction: column; /* Обычный порядок сообщений сверху вниз */
+    justify-content: flex-start;
+    word-wrap: break-word;
+}
+
+.chat-form {
+    margin-bottom:5px;
+    margin-left:5px;
+    position:relative;
+    width:270px;
+}
+
+.chat-form input[type="text"] {
+    flex-grow: 1;
+    padding: 10px;
+    border: 5px;
+    margin-right: 10px;
+    border-radius:10px;
+    color: Black;
+}
+.books_right{
+    margin-top:-140px;
+}
+.chat-form input[type="text"]::placeholder {
+    color: black;
+}
+
+.chat-form button {
+    border: none;
+    border-radius: 20px;
+    background: Black;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.chat-form button:hover {
+    background: pink;
+}
+
+.chat-box{
+    color:#fff;
+    font-size:10px;
+    font-family: "Alex Brush", serif;
+}
+
+.user_img{
+    margin-top:8px;
+    margin-right:5px;
+    border: 0.5px solid white;
+    width:20px;
+    height:20px;
+    display:flex;
+    border-radius:50%;
+    }
+
+.lili {
+  display: flex;          /* Ставим элементы в ряд */
+  align-items: flex-start; /* Выравниваем аву и текст по верхнему краю */
+  margin-bottom: 15px;     /* Отступ между сообщениями */
+}
+
+.message-content {
+    font-size:10px;
+  display: flex;
+  flex-direction: column; /* Имя и текст идут вертикально */
+}
+
+.username1 {
+  font-weight: bold;       /* Имя жирным */
+  margin-bottom: 2px;
+}
+#chat-box{
+    display: flex;
+    flex-direction: column;
+}
+#scroll{
+    overflow-y: auto;
+}
+.glass-input {
+    background: rgba(255, 0, 0, 0.2); /* Semi-transparent red */
+    color: white;
+    font-size: 12px;
+    width: 170px;
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    outline: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.glass-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.glass-input:focus {
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.dual-rating{
+    display:flex;
+    width:500px;
+    height:50px;
+}
+
+.star-wrapper {
+    margin-top:-15px;
+    position: relative;
+    display: inline-block;
+    width: 30px;
+    height:30px;
+}
+
+.star {
+    font-size: 30px;
+    color: #ccc;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.star.user.selected {
+    color: rgb(207,181,59)
+    mix-blend-mode: screen; /* multiplzy, overlay, screen — пробуй */
+    z-index: 1;
+}
+
+.star.average.selected {
+    color: rgba(255,29,206,0.4); /* фиолетовая с прозрачностью */
+    z-index: 2;
+    pointer-events: none;
+}
+.rating-count {
+    font-family: 'Courier New', monospace !IMPORTANT;
+    font-weight: var(--font-weight-bold, 400);
+    color: rgba(255,29,206,0.7) !IMPORTANT;
+    margin-left: -5px;
+}
+
+.retro-blink {
+    animation: blink 1.5s infinite steps(1, start);
+}
+
+@keyframes blink {
+    60% { opacity: 0.6; }
+}
+

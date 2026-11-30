@@ -1,0 +1,228 @@
+{% extends 'main/layout.html' %}
+{%load static %}
+{% block heads  %}
+<link rel="stylesheet" href="{% static 'main/css/profile.css' %}">
+<link rel="stylesheet" href="{% static 'main/css/selectedbooks.css' %}">
+{% endblock %}
+{% block title %}{{user_obj.username}}'s profile{% endblock %}
+{% block body_class %}custom-background{% endblock %}
+{% block web %}
+<div class="first">
+    <img id="2" src="{% static 'main/img/antbg3.jpg' %}" style="object-fit: cover; object-position: 0px -500px; display: block;background-size: cover;; /* Сдвиг вверх */" width="1200px" height="200px">
+    <span style="margin-left:10px;">Profile</span>
+    <span style="margin-left:330px;">{{user_obj.username}} face</span>
+</div>
+{% endblock %}
+{% block content %}
+<div class="big">
+<div class="profile_desk">
+    <div class="hello">
+            <div id="hello1">
+                <img id="pixel2" src="{% static 'main/img/gif6.gif' %}" width="100px" height="200px" style="">
+                <h1 id="uName">{{user_obj.username}}</h1>
+            </div>
+    </div>
+     <div class="about_img">
+        <div class="profile_img">
+            <img id="img1" src="{% if user_obj.image and user_obj.image.url %}{{ user_obj.image.url }}{% else %}{% static 'main/img/ant.png' %}{% endif %}" style="padding:10px;width:300px;filter: brightness(70%); height:300px;">
+            <img id="pixel1" src="{% static 'main/img/pixel65.gif' %}" width="50px" height="50px" style="position:relative;left:-70px;z-index:5;">
+        </div>
+        <div id="trash">
+        <div id="disks">
+        <img id="img2"  style="    filter: contrast(130%) brightness(170%) saturate(140%);" src="{% static 'main/img/disk.png' %}" width="300px" height="300px">
+        <div id="film">
+            <form action="{% url 'profile' %}" method="post" enctype="multipart/form-data" class="me">
+                {% csrf_token %}
+                {% if not is_owner %}
+                    <style>
+                        input, select, textarea {
+                            pointer-events: none;  /* Запрещает редактирование */
+                            background-color: rgba(152,102,102,0.8);  /* Делаем фон светлее */
+                        }
+                    </style>
+                {% endif %}
+                <div class="info_1">
+                    <div class="inf11">
+                        <label for="{{ form.first_name.id_for_label }}">Имя</label>
+                        {{ form.first_name }}
+                    </div>
+                    <div class="inf12">
+                        <label for="{{ form.last_name.id_for_label }}">Фамилия</label>
+                        {{ form.last_name }}
+                    </div>
+                    <div class="inf13">
+                        <label for="{{ form.username.id_for_label }}">Имя пользователя</label>
+                        {{ form.username }}
+                    </div>
+                    <div class="inf14">
+                        <label for="{{ form.email.id_for_label }}">Email</label>
+                        {{ form.email }}
+                    </div>
+                    {% if is_owner %}
+                        <div class="pic_pro">
+                            <label class="custom-file-label" for="{{form.image.id_for_label}}">Изменить аватар</label>
+                            {{form.image}}
+                        </div>
+                    {% endif %}
+                </div>
+                {% if is_owner %}
+                    <button id='but' type="submit" class="btn-primary">Save</button>
+                {% endif %}
+            </form>
+        </div>
+        </div>
+        </div>
+    </div>
+</div>
+
+
+<div style="display:flex;
+        flex-direction: row;" class="find">
+    <form method="GET" action="{% url 'search_books' user_obj.username %}" id="username" class="search-form">
+        <input type="text" name="query" placeholder="Найти книгу..." class="search-input">
+        <button type="submit" class="search-button">Искать</button>
+    </form>
+</div>
+<div class="basket">
+    {% if data %}
+        <ul class="horizontal">
+            {% for item in data %}
+                <li>
+                    <div class="container">
+                        <a href="{% url 'book_detail' item.product.id %}" class="button">
+                            <img src="{{ item.product.image.url }}" width="156" height="249">
+                        </a>
+                    </div>
+                    <div class="ps">
+                        <p>{{ item.product.title }}</p>
+                        <p>{{ item.product.genre }}</p>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    <div class="downside">
+        <p style="margin:30px;font-size:30px;">Books count:{{count}}</p>
+    </div>
+    {% else %}
+        <p id="p1">No books</p>
+    {% endif %}
+</div>
+
+<!--<div class="basket">-->
+<!--    {% if data %}-->
+<!--        <ul class="horizontal">-->
+<!--            {% for item in data %}-->
+<!--                <li>-->
+<!--                    <div class="container" onmouseover="toggle(this, true)" onmouseout="toggle(this, false)">-->
+<!--                        <img class="text" src="{{ item.product.image.url }}" width="156" height="249">-->
+<!--                    </div>-->
+<!--                    <div class="ps">-->
+<!--                        <p>{{ item.product.title }}</p>-->
+<!--                        <p>{{ item.product.genre }}</p>-->
+<!--                    </div>-->
+<!--                </li>-->
+<!--            {% endfor %}-->
+<!--        </ul>-->
+<!--    {% else %}-->
+<!--        <p id="p1">No books</p>-->
+<!--    {% endif %}-->
+<!--</div>-->
+<div class="blogs_cont">
+    {% for de in des %}
+        <div class="blogs hidden"> {# Добавляем класс hidden, чтобы скрыть лишние отзывы #}
+            <h3 style="flex-grow:1">
+                {{ de.title }}
+            </h3>
+            <h4>
+                {{ de.genre }}
+            </h4>
+            <p class="article">
+                {% if de.image and de.image.url != '/media/main/static/img/books/2497.jpeg' %}
+                    <img src="{{ de.image.url }}" style="object-fit:contain;width:600px;height:300px;">
+                {% endif %}
+                {{ de.text }}
+            </p>
+            {% if de.text|length > 100 or de.image and de.image.url != '/media/main/static/img/books/2497.jpeg' %}
+                <button id='btn2' class="toggleButton,btn btn-primary w-100 mt-3" onclick="toggleHeight(this)">Показать полностью</button>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+<button id="loadMore" class="btn btn-primary w-100 mt-3">Показать еще</button>
+
+<script>
+    const disk = document.getElementById("disks");
+const film = document.getElementById("img2");
+
+// Declare isMoved outside the event listener to persist its value between clicks
+let isMoved = false;
+
+film.addEventListener("click", () => {
+    if (!isMoved) {
+        // Движение вправо
+        disk.style.transform = "translateX(890px)";
+    } else {
+        // Возврат на место
+        disk.style.transform = "translateX(50px)";
+    }
+
+    // Toggle the isMoved flag after each click
+    isMoved = !isMoved;
+});
+    function toggle(element, show) {
+        let text = element.querySelector(".text");
+        let button = element.querySelector(".button");
+
+        if (text && button) {
+            text.style.display = show ? "none" : "inline-block";
+            button.style.display = show ? "inline-block" : "none";
+        }
+    }
+        function toggleHeight(button) {
+    let article = button.previousElementSibling; // Получаем <p>, который перед кнопкой
+
+    if (article.classList.contains("expanded")) {
+        article.classList.remove("expanded");
+        button.innerText = "Показать полностью";
+    } else {
+        article.classList.add("expanded");
+        button.innerText = "Свернуть";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    let blogs = document.querySelectorAll(".blogs");
+    let loadMoreBtn = document.getElementById("loadMore");
+    let currentIndex = 3; // Сколько элементов показываем изначально
+    let itemsPerPage = 3;
+
+    // Показываем первые три элемента, остальные скрываем
+    blogs.forEach((blog, index) => {
+        if (index < currentIndex) {
+            blog.style.display = "block"; // Первые три видны
+        } else {
+            blog.style.display = "none"; // Остальные скрываем
+        }
+    });
+
+    function showNextItems() {
+        let newIndex = currentIndex + itemsPerPage; // До какого индекса показывать элементы
+        for (let i = currentIndex; i < newIndex; i++) {
+            if (blogs[i]) {
+                blogs[i].style.display = "block"; // Показываем элементы
+            }
+        }
+        currentIndex = newIndex; // Обновляем индекс
+
+        // Если больше нечего загружать, скрываем кнопку
+        if (currentIndex >= blogs.length) {
+            loadMoreBtn.style.display = "none";
+        }
+    }
+
+    // Назначаем обработчик клика на кнопку
+    loadMoreBtn.addEventListener("click", showNextItems);
+});
+
+</script>
+{% endblock %}

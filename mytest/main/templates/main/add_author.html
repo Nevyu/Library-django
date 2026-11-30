@@ -1,0 +1,58 @@
+{% extends 'main/layout.html' %}
+{%load static %}
+{% block title %}Add author{% endblock %}
+{% block heads %}
+      <link rel="stylesheet" href="{% static 'main/css/add_book.css' %}">
+{% endblock %}
+{% block web %}
+<div class="first">
+    <img id="2" src="{% static 'main/img/antbg.jpg' %}" style="object-fit: cover; object-position: 0px -130px; display: block;background-size: cover;; /* Сдвиг вверх */" width="1200px" height="200px">
+    <span style="margin-left:10px;">Catalog</span>
+    <span style="margin-left:330px;">Add author</span>
+</div>
+{% endblock %}
+{% block content %}
+<div class="add_blogs">
+    <h1>
+         Add author
+    </h1>
+    <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="form-container">
+        <div class="left-side">
+            <label class="custom-file-upload">
+                <input type="file" id="fileInput" name="image">
+                <span id="fileName" style="font-size:24px">Файл не выбран</span>
+            </label>
+        </div>
+        <div class="right-side">
+            <div class="title-genre">
+                {{ form.name }}  <!-- Заголовок -->
+                {{ form.genre }}  <!-- Жанр -->
+            </div>
+            <div class="description">
+                {{ form.about }}  <!-- Описание -->
+            </div>
+            <div class="pages">
+                {{ form.bdate }}  <!-- Количество страниц -->
+                {{ form.ddate }}  <!-- Количество страниц -->
+                <button class="buter" type="submit">Add author</button>
+                {% if error %}
+                    <div class="error">{{ error }}</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</form>
+
+</div>
+<script>
+    document.getElementById("fileInput").addEventListener("change", function() {
+        if (this.files.length > 0) {
+            document.getElementById("fileName").textContent = "Выбрано";
+        } else {
+            document.getElementById("fileName").textContent = "Файл не выбран";
+        }
+    });
+</script>
+{% endblock %}

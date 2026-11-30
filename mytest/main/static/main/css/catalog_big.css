@@ -1,0 +1,108 @@
+.mainpage{
+    min-height: 100vh;  /* Минимальная высота = 100% экрана */
+    background:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),  url("/static/main/img/fake_brick.png")no-repeat center center;
+    filter: contrast(130%) brightness(110%) saturate(100%);
+    border-left: 2px solid white;  /* Граница только слева */
+    border-right: 2px solid white; /* Граница только справа */
+    max-width:1800px !IMPORTANT ;
+    margin: 0 auto;
+    overflow: hidden;
+}
+.left_side_menu{
+    border-left:0.1px solid red;
+    border-radius:1.5%;
+    width:300px;
+    height:900px;;
+    background: url('/static/main/img/sunrise.jpg');
+    background-position: -100px -70px;
+    background-size: cover;
+}
+.top-side ul{
+    margin-left:650px !IMPORTANT;
+}
+
+.books_2 {
+    position: relative;
+    z-index: 10;
+    margin-left:150px;
+    border-right:0.1px solid red;
+    border-radius:1.5%;
+    background:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),  url("/static/main/img/fake_brick.png")no-repeat center center;
+    background-size: cover;
+    display: flex;
+    flex-wrap: wrap; /* Позволяет перенос элементов на новую строку */
+    justify-content: flex-start; /* Выравнивание по левому краю */
+    align-items: flex-start; /* Выравнивание по верхнему краю */
+    width: 1200px; /* Ширина блока */
+    height: 900px; /* Высота блока */
+    overflow: hidden; /* Ограничиваем область */
+    padding: 0,1x;
+    }
+}
+
+.books_2 img {
+    width: 156px; /* Ширина изображения */
+    height: 124px; /* Высота изображения */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.book-item2 {
+    position: relative;
+    z-index: 10;
+    width: 120px; /* Ширина каждой книги */
+    height: 230px; /* Высота каждой книги */
+    margin: 5px; /* Отступы */
+    text-align: center;
+}
+
+.book-item2 img:hover {
+    transform: scale(1.05);
+    border:2.5px solid red;
+}
+.between_1{
+    position:absolute;
+    z-index:1;
+    width:150px;
+    height:800px;
+}
+.theyare{
+    margin-left:30px;
+}
+.theyare #spans{
+    color:white;
+}
+
+.image-button1 {
+    bottom:-50px;
+    left:30px;
+    position: relative;
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.image-button1 img {
+    width: 230px;  /* Регулируй размер */
+    height: auto;
+    display: block;
+}
+.badge1 {
+    position: absolute;
+    top: 100px;
+    left: 30px;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 50%;
+}
+.image-button1:hover{
+    transform: translateX(-7px);
+    transition: transform 1s;
+}
+.image-button1:not(:hover){
+    transform: translateX(10px);
+    transition: transform 1s;
+}

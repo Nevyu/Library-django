@@ -1,0 +1,23 @@
+{% extends 'main/layout.html' %}
+{%load static %}
+{% block heads  %}
+<link rel="stylesheet" href="{% static 'main/css/auth.css' %}">
+{% endblock %}
+{% block title %}Login{% endblock %}
+{% block web %}
+<div class="first">
+    <img id="2" src="{% static 'main/img/antbg3.jpg' %}" style="object-fit: cover; object-position: 0px -500px; display: block;background-size: cover;; /* Сдвиг вверх */" width="1200px" height="200px">
+    <span style="margin-left:10px;">login</span>
+    <span style="margin-left:30px;">Also you can register here</span>
+</div>
+{% endblock %}
+{% block des %}
+<div class="card-body">
+  <form action="{% url 'login' %}" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Login" style="width:100px;">
+    <a id="login-a" href="{% url 'registration' %}">Sign-In</a>
+  </form>
+</div>
+{% endblock %}

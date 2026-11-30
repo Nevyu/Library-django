@@ -1,0 +1,164 @@
+{% extends 'main/layout.html' %}
+{% load static %}
+{% block heads %}
+<script src="https://unpkg.com/htmx.org@1.9.2"></script>
+<script src="https://unpkg.com/htmx.org/dist/ext/ws.js"></script>
+{% endblock %}
+{% block web %}
+<div class="first">
+    <img id="2" src="{% static 'main/img/sky.jpg' %}" style="object-fit: cover; object-position: 0px -140px; display: block;background-size: cover;" width="1200px" height="200px ">
+    <span style="margin-left:10px;">NevyuRead</span>
+    <span style="margin-left:330px;">Welcome to the abode of the bookworms</span>
+</div>
+<div class="leftside">
+    <span>NevMail</span>
+    <img src="{% static 'main/img/gif74.gif' %}" style="margin-bottom:10px;" width="25px" height="25px">
+    <img src="{% static 'main/img/div2.gif' %}" style="-webkit-transform: scaleX(-1);transform: scaleX(-1);" width="200px" height="25px">
+    <div class="News">
+        {% if news %}
+        <ul class="news-list">
+            {% for item in news %}
+                <li class="news-item">
+                    <strong>{{ item.user.username }}</strong> - {{ item.news }}
+                    <br>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Новостей пока нет.</p>
+    {% endif %}
+    </div>
+</div>
+<div class="leftside2">
+    <span>Top book:</span>
+    <marquee behavior="scroll" direction="left" style="font-size:30px;">
+        {% if latest_top_book %}
+            <div class="book-item" style="margin-top:-10px;">
+                <span>{{ latest_top_book }}</span>
+            </div>
+        {% else %}
+            <span>Топ книг пока нет.</span>
+        {% endif %}
+    </marquee>
+</div>
+
+<div class="chat">
+    <span>NevChat:</span>
+    <img src="{% static 'main/img/pixel189.gif' %}" height="20px" width="20px">
+    <div class="ichat">
+        <img src="{% static 'main/img/blink32.gif' %}" height="30px" width="250px">
+        <div class="chat-container">
+            <div class="messages" id="messages-container">
+                <div id="scroll">
+                    <ul style="padding-inline-start:10px;" id="chat-box">
+                        {% for msg in chat_messages reversed %}
+                            {% include 'main/chat_message.html' %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            {% if user.is_authenticated %}
+                <form id="chat_message_form" class="flex-1 px-1 py-1 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    hx-ext="ws"
+                    ws-connect="/ws/nevchat/public-chat"
+                    ws-send
+                    _="on submit reset() me">
+                    {% csrf_token %}
+                    <input class="glass-input" type="text" name="body" placeholder="Введите сообщение" required>
+                    <button class="glass-button1" style="width:85px;height:45px;" type="submit">Go</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="between">
+    <span>NevyuRead</span>
+    <img src="{% static 'main/img/Water-Lilya.gif' %}" height="50px" width="50px;">
+    <p>Добро пожаловать в <strong>BookWorld</strong> – мир книг и вдохновения! 📚✨</p>
+
+<p>Ты любишь читать и открывать для себя новые вселенные? Тогда ты попал в нужное место! У нас ты найдешь коллекцию самых увлекательных книг, которые можно добавить в свою личную корзину и читать в любое время.</p>
+
+<p>Особое место на нашем сайте занимает творчество <strong>Бернара Вербера</strong> – одного из самых необычных и гениальных писателей современности. Его книги, такие как <em>«Муравьи»</em>, <em>«Империя ангелов»</em>, <em>«Танатонавты»</em>, погружают в мир философии, науки и фантастики, заставляя задуматься о тайнах Вселенной.</p>
+
+<p><strong>📖 Что предлагает наш сайт?</strong></p>
+    <p>✅ Удобный каталог книг</p>
+    <p>✅ Возможность добавлять книги в свою библиотеку</p>
+    <p>✅ Атмосфера, наполненная магией литературы</p>
+<p><strong>📢 Присоединяйся!</strong> Читай, вдохновляйся и открывай новые горизонты вместе с нами! 🚀</p>
+</div>
+<script>
+    function scrollBottom() {
+        const chatBox = document.getElementById("scroll");
+        if (chatBox) {
+            chatBox.scrollTo({
+                top: chatBox.scrollHeight,
+                behavior: 'smooth'
+            });
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", scrollBottom);
+    document.body.addEventListener("htmx:oobAfterSwap", scrollBottom);
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const chatBox = document.getElementById('chat-box');
+    const chatForm = document.getElementById('chat_message_form');
+    const messageInput = chatForm.querySelector('input[name="body"]');
+    
+    // Debug WebSocket connection
+    chatForm.addEventListener('htmx:wsConnecting', function(evt) {
+        console.log('WebSocket connecting...');
+    });
+    
+    chatForm.addEventListener('htmx:wsOpen', function(evt) {
+        console.log('WebSocket connection opened');
+    });
+    
+    chatForm.addEventListener('htmx:wsClose', function(evt) {
+        console.log('WebSocket connection closed');
+    });
+    
+    // Handle form submission
+    chatForm.addEventListener('submit', function(evt) {
+        evt.preventDefault();
+        const message = messageInput.value.trim();
+        if (message) {
+            const data = {
+                body: message
+            };
+            chatForm.dispatchEvent(new CustomEvent('htmx:wsSend', {
+                detail: { message: JSON.stringify(data) }
+            }));
+            messageInput.value = ''; // Очищаем поле ввода
+        }
+    });
+    
+    // Handle WebSocket messages
+    chatForm.addEventListener('htmx:wsMessage', function(evt) {
+        console.log('Received WebSocket message:', evt.detail.message);
+        const message = evt.detail.message;
+        const li = document.createElement('li');
+        li.className = 'lili';
+        li.innerHTML = message;
+        chatBox.insertBefore(li, chatBox.firstChild);
+        
+        // Scroll to the new message
+        const scrollContainer = document.getElementById('scroll');
+        if (scrollContainer) {
+            scrollContainer.scrollTop = scrollContainer.scrollHeight;
+        }
+    });
+
+    // Auto-scroll to bottom when new messages arrive
+    const scrollContainer = document.getElementById('scroll');
+    if (scrollContainer) {
+        scrollContainer.scrollTop = scrollContainer.scrollHeight;
+    }
+});
+</script>
+
+{% endblock %}

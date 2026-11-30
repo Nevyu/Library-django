@@ -1,0 +1,62 @@
+{% extends 'main/layout.html' %}
+{%load static %}
+{% block heads  %}
+<link rel="stylesheet" href="{% static 'main/css/reg.css' %}">
+{% endblock %}
+{% block title %}Sign-In{% endblock %}
+{% block web %}
+<div class="first">
+    <img id="2" src="{% static 'main/img/antbg4.jpg' %}" style="object-fit: cover; object-position: 0px -390px; display: block;background-size: cover;; /* Сдвиг вверх */" width="1200px" height="200px">
+    <span style="margin-left:10px;">Sign-In</span>
+    <span style="margin-left:330px;">Become a part of the colony.</span>
+</div>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            {% if form.errors %}
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                {{form.errors}}
+            </div>
+            {% endif %}
+            <div class="cardd">
+                <div class="card-header text-center">
+                    <h4>Sign-In</h4>
+                </div>
+                <div class="card-body">
+                    <form action="{% url 'registration' %}" method="post">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="id_first_name">Имя</label>
+                            <input type="text" name="first_name" class="form-control" id="id_first_name" placeholder="Введите имя">
+                        </div>
+                        <div class="form-group">
+                            <label for="id_last_name">Фамилия</label>
+                            <input type="text" name="last_name" class="form-control" id="id_last_name" placeholder="Введите фамилию">
+                        </div>
+                        <div class="form-group">
+                            <label for="id_username">Имя пользователя</label>
+                            <input type="text" name="username" class="form-control" id="id_username" placeholder="Введите имя пользователя">
+                        </div>
+                        <div class="form-group">
+                            <label for="id_email">Email</label>
+                            <input type="email" name="email" class="form-control" id="id_email" placeholder="Введите email">
+                        </div>
+                        <div class="form-group">
+                            <label for="id_password1">Пароль</label>
+                            <input type="password" name="password1" class="form-control" id="id_password1" placeholder="Введите пароль">
+                        </div>
+                        <div class="form-group">
+                            <label for="id_password2">Подтверждение пароля</label>
+                            <input type="password" name="password2" class="form-control" id="id_password2" placeholder="Подтвердите пароль">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mt-3">Sign-In</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block content %}
+
+{% endblock %}

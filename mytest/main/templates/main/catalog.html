@@ -1,0 +1,135 @@
+{% extends 'main/layout.html' %}
+{% load static %}
+{% block heads %}
+      <link rel="stylesheet" href="{% static 'main/css/modalwindow.css' %}">
+      <link rel="stylesheet" href="{% static 'main/css/modaldelete.css' %}">
+      <link rel="stylesheet" href="{% static 'main/css/modalreviews.css' %}">
+{% endblock %}
+{% block title %}Catalog{% endblock %}
+{% block web %}
+<div class="first">
+    <img id="2" src="{% static 'main/img/antbg.jpg' %}" style="object-fit: cover; object-position: 0px -130px; display: block;background-size: cover;; /* Сдвиг вверх */" width="1200px" height="200px">
+    <span style="margin-left:10px;">Catalog</span>
+    <span style="margin-left:330px;">Here you can choose your books</span>
+</div>
+{% endblock %}
+{% block content %}
+<div class="books__">
+        <div class="features">
+            <div id="books-container">
+                {% include 'main/books_partial.html' %}
+            </div>
+    </div>
+</div>
+    <div class="right_side_catalog">
+        <div class="authors">
+            <marquee behavior="scroll" direction="left" style="font-size:30px;">
+                <div class="authors-container">
+                    {% for author in authors %}
+                    <div class="author-item">
+                        <img src="{{ author.image.url }}" width="78" height="124">
+                        <br>
+                        <span>{{ author.name }}</span>
+                    </div>
+                    {% empty %}
+                        No authors
+                    {% endfor %}
+                </div>
+            </marquee>
+        </div>
+        <div class="books_right" style="margin-left:20px;">
+            <div class="top_authors">
+                <a href="{% url 'books' %}"><img style="width:210px" src="{% static 'main/img/first.jpg' %}"></a>
+            </div>
+            {% if user.is_authenticated %}
+            <div class="add_button">
+                <a href="{% url 'add_author' %}" style="width:200px;margin-top:10px;border-right-top-radius: 80px 80px;"><button class="glass-button3">Add author</button></a>
+            </div>
+            {% endif %}
+        </div>
+        <div class="books_right" style="margin-left:20px;">
+            <div class="top_books">
+                <span>Recently added:</span>
+                <marquee behavior="scroll" direction="left" style="font-size:30px;">
+                    {% for book in last_books %}
+                        {{ book.title }}
+                        {% if not forloop.last %} - {% endif %}  <!-- Добавляем разделитель между названиями -->
+                    {% empty %}
+                        No recent books yet!
+                    {% endfor %}
+                </marquee>
+            </div>
+
+            {% if user.is_authenticated %}
+            <div class="add_button">
+                <a href="{% url 'add_book' %}" style="margin-top:10px;border-top-left-radius: 80px 80px;"><button class="glass-button1">Add book</button></a>
+                <a href="{% url 'basket' %}"  style="margin-top:10px;"><button class="glass-button2">My library</button></a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+
+
+
+
+
+<!-- JavaScript для модального окна -->
+<script>
+    function openModal(image, title, genre, about, date, pages,user, bookId) {
+        document.getElementById("modalDetailsLink").href = `/book/${bookId}/`;
+        document.getElementById("modalImg").src = image;
+        document.getElementById("modalTitle").innerText = title;
+        document.getElementById("modalGenre").innerText = genre;
+        document.getElementById("modalDescription").innerText = about;
+        document.getElementById("modalDate").innerText = date;
+        document.getElementById("modalPages").innerText = pages;
+        document.getElementById("modalUser").innerText = user;
+        document.getElementById("bookModal").style.display = "block";
+        document.getElementById("bookModal").style.display = "block";
+
+        document.getElementById("bookModal").setAttribute("data-book-id", bookId);
+
+    }
+    window.addEventListener("click", function(event) {
+        const bookModal = document.getElementById("bookModal");
+        const deleteModal = document.getElementById("deleteModal");
+        const reviewsModal = document.getElementById("reviewsModal");
+
+        if (event.target === bookModal || event.target === deleteModal || event.target === reviewsModal) {
+            closeModal();
+        }
+    });
+
+    function closeModal() {
+        document.getElementById("bookModal").style.display = "none";
+        document.getElementById('deleteModal').classList.add('hidden');
+        document.getElementById('reviewsModal').style.display = 'none';
+    }
+    function toggle(element, show) {
+        let text = element.querySelector(".text");
+        let button = element.querySelector(".button");
+
+        if (text && button) {
+            text.style.display = show ? "none" : "inline-block";
+            button.style.display = show ? "inline-block" : "none";
+        }
+    }
+    // Автоматическое обновление каждые 5 минут
+setInterval(function() {
+    location.reload();
+}, 300000);
+
+
+function loadPage(page) {
+    fetch(`/reload_books/?page=${page}`)
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("books-container").innerHTML = data;
+        history.pushState({ page: page }, '', `?page=${page}`); // Добавляем в историю
+    })
+    .catch(error => console.error("Ошибка загрузки:", error));
+}
+
+</script>
+{% endblock %}
