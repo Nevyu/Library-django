@@ -26,7 +26,7 @@
 
 <div id="bookModal" class="modal">
     <div class="modal-content">
-        <span class="close" onclick="closeModal()">&times;</span>
+        <button type="button" class="close" onclick="closeModal()" aria-label="Закрыть">&times;</button>
         <img id="modalImg" src="" alt="Book Image">
         <h2 id="modalTitle"></h2>
         <p class="fdes"><strong>Genre:</strong> <span id="modalGenre"></span></p>
@@ -65,9 +65,12 @@
     });
 
     function closeModal() {
-        document.getElementById("bookModal").style.display = "none";
-        document.getElementById('deleteModal').classList.add('hidden');
-        document.getElementById('reviewsModal').style.display = 'none';
+        const bookModal = document.getElementById("bookModal");
+        const deleteModal = document.getElementById('deleteModal');
+        const reviewsModal = document.getElementById('reviewsModal');
+        if (bookModal) bookModal.style.display = "none";
+        if (deleteModal) deleteModal.classList.add('hidden');
+        if (reviewsModal) reviewsModal.style.display = 'none';
     }
     function toggle(element, show) {
         let text = element.querySelector(".text");
@@ -80,6 +83,9 @@
     }
     // Автоматическое обновление каждые 5 минут
 setInterval(function() {
+    // Не перезагружаем, пока пользователь смотрит карточку книги или вкладка скрыта
+    const modal = document.getElementById("bookModal");
+    if (document.hidden || (modal && modal.style.display === "block")) return;
     location.reload();
 }, 300000);
 

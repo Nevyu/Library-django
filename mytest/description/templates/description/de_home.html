@@ -18,7 +18,7 @@
 <div class="blogs_cont">
 {% for de in des_ %}
     <div class="blogs">
-        <img id="user_img" src="{% if de.user.image %}{{ de.user.image.url }}{% else %}{% static 'main/img/ant.png' %}{% endif %}">
+        <img id="user_img" alt="" src="{% if de.user.image %}{{ de.user.image.url }}{% else %}{% static 'main/img/ant.png' %}{% endif %}">
         <h1>
             <a style="font-size:20px;text-decoration: none;" id="username" href="{% url 'user_profile' de.user %}">{{ de.user }}</a>
         </h1>
@@ -41,12 +41,14 @@
             <button id='btn2'class="toggleButton" onclick="toggleHeight(this)">Показать полностью</button>
         {% endif %}
         {% if request.user.is_authenticated and request.user.is_superuser or request.user.s_moderator %}
-            <form action="{% url 'delete_blog' de.id %}" method="post">
+            <form action="{% url 'delete_blog' de.id %}" method="post" data-confirm="Удалить запись «{{ de.title }}»?">
                 {% csrf_token %}
-                <button type="submit">Delete</button>
+                <button type="submit" class="btn-retro-danger">Delete</button>
             </form>
         {% endif %}
     </div>
+{% empty %}
+    <p class="empty-note">Записей пока нет — напишите первую!</p>
 {% endfor %}
 </div>
 <div class="add_buttons">

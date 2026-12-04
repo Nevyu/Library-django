@@ -1,3 +1,4 @@
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.shortcuts import render, HttpResponseRedirect
 from django.urls import reverse
 from django.contrib import auth
@@ -18,6 +19,9 @@ def login(request):
             user = auth.authenticate(username=username, password=password)
             if user:
                 auth.login(request, user)
+                next_url = request.POST.get('next') or request.GET.get('next')
+                if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
+                    return HttpResponseRedirect(next_url)
                 return HttpResponseRedirect('/')
             else:
                 form.add_error(None, 'Неправильный логин или пароль')
@@ -31,7 +35,9 @@ def registration(request):
     if request.method == 'POST':
         form = UserRegistrationForm(data=request.POST)
         if form.is_valid():
-            form.save()
+            new_user = form.save()
+            # Сразу входим, чтобы не заставлять вводить пароль второй раз
+            auth.login(request, new_user, backend='django.contrib.auth.backends.ModelBackend')
             return HttpResponseRedirect('/')
         else:
             print(form.errors)  # Для отладки
@@ -53,7 +59,7 @@ def basket_remove(request, basket_id):
 
 
 from description.models import  description
-@login_required(login_url='/login/')  # Указываем URL страницы логина
+@login_required
 def profile(request):
     user = request.user
     if request.method == 'POST':

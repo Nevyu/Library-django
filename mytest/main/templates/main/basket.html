@@ -7,21 +7,21 @@
 {% block web %}
 <div class="first">
     <img id="2" src="{% static 'main/img/antbg.jpg' %}" style="object-fit: cover; object-position: 0px -130px; display: block;background-size: cover;; /* Сдвиг вверх */" width="1200px" height="200px">
-    <span style="margin-left:10px;">Catalog</span>
+    <span style="margin-left:10px;">My library</span>
     <span style="margin-left:330px;">Your books</span>
 </div>
 <div style="display:flex;
         flex-direction: row;">
     <form method="GET" action="{% url 'search_books' %}" class="search-form">
-        <input type="text" name="query" placeholder="Найти книгу..." class="search-input">
+        <input type="search" name="query" value="{{ query|default:'' }}" placeholder="Найти книгу..." class="search-input" aria-label="Поиск по моей полке">
         <button type="submit" class="search-button">Искать</button>
     </form>
     <div style="margin:50px;">
         <label class="toggle">
-            <input type="checkbox" id="toggleSwitch" onchange="toggleMode()">
+            <input type="checkbox" id="toggleSwitch" onchange="toggleMode()" aria-label="Режим удаления: нажмите на книгу, чтобы убрать её с полки">
             <span class="slider"></span>
         </label>
-        <p id="status">View</p>
+        <p id="status" aria-live="polite">View</p>
     </div>
 </div>
 {% endblock %}
@@ -37,21 +37,25 @@
                            data-basket-id="{{ item.id }}"
                            data-remove-url="{% static 'main/img/delete.jpg' %}"
                            data-view-url="{{ item.product.image.url }}">
-                            <img class="toggle-img" src="{{ item.product.image.url }}" width="156" height="249">
+                            <img class="toggle-img" src="{{ item.product.image.url }}" width="156" height="249" alt="{{ item.product.title }}">
                         </a>
                     </div>
                     <div class="ps">
-                        <p>{{ item.product.title }}</p>
-                        <p>{{ item.product.genre }}</p>
+                        <p class="shelf-title" title="{{ item.product.title }}"><span>{{ item.product.title }}</span></p>
+                        <p class="shelf-genre">{{ item.product.genre }}</p>
                     </div>
                 </li>
             {% endfor %}
         </ul>
     <div class="downside">
-        <p style="margin:30px;font-size:30px;">Books count:{{count}}</p>
+        <p style="margin:30px;font-size:30px;">Books count: {{ data|length }}</p>
     </div>
     {% else %}
-        <p id="p1">No books</p>
+        {% if query %}
+            <p id="p1">Ничего не найдено по запросу «{{ query }}». <a href="{% url 'basket' %}">Показать все книги</a></p>
+        {% else %}
+            <p id="p1">На полке пока пусто. <a href="{% url 'catalog_img' %}">Выбрать книги в каталоге</a></p>
+        {% endif %}
     {% endif %}
 </div>
 <script>
@@ -75,6 +79,7 @@
     toggleSwitch.addEventListener("change", function () {
         toggleMode();
         status.innerHTML = this.checked ? "Delete" : "View";
+        document.body.classList.toggle('shelf-delete-mode', this.checked);
     });
 });
 
@@ -112,4 +117,4 @@ function toggleMode() {
 }
 
 </script>
-{% endblock %}}
+{% endblock %}

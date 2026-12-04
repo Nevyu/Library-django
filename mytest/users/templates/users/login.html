@@ -15,9 +15,10 @@
 <div class="card-body">
   <form action="{% url 'login' %}" method="post">
     {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.GET.next|default:'' }}">
     {{ form.as_p }}
     <input type="submit" value="Login" style="width:100px;">
-    <a id="login-a" href="{% url 'registration' %}">Sign-In</a>
+    <a id="login-a" href="{% url 'registration' %}">Нет аккаунта? Sign-In</a>
   </form>
 </div>
 {% endblock %}

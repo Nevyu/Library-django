@@ -43,6 +43,12 @@ def add_blog(request):
 
 def delete_blog(request, blog_id):
     blog = get_object_or_404(description, id=blog_id)
+    user = request.user
+    allowed = user.is_authenticated and (
+        user.is_superuser or getattr(user, 's_moderator', False) or blog.user_id == user.id
+    )
+    if request.method != 'POST' or not allowed:
+        return redirect('de_home')
     blog.delete()
     return redirect('de_home')
 

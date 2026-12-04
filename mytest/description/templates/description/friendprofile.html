@@ -94,8 +94,8 @@
                         </a>
                     </div>
                     <div class="ps">
-                        <p>{{ item.product.title }}</p>
-                        <p>{{ item.product.genre }}</p>
+                        <p class="shelf-title" title="{{ item.product.title }}"><span>{{ item.product.title }}</span></p>
+                        <p class="shelf-genre">{{ item.product.genre }}</p>
                     </div>
                 </li>
             {% endfor %}
@@ -117,8 +117,8 @@
 <!--                        <img class="text" src="{{ item.product.image.url }}" width="156" height="249">-->
 <!--                    </div>-->
 <!--                    <div class="ps">-->
-<!--                        <p>{{ item.product.title }}</p>-->
-<!--                        <p>{{ item.product.genre }}</p>-->
+<!--                        <p class="shelf-title" title="{{ item.product.title }}"><span>{{ item.product.title }}</span></p>-->
+<!--                        <p class="shelf-genre">{{ item.product.genre }}</p>-->
 <!--                    </div>-->
 <!--                </li>-->
 <!--            {% endfor %}-->

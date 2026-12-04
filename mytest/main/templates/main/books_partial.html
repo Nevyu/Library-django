@@ -3,15 +3,18 @@
             {% for book in books %}
                 <div class='book-item' style="text-align: center">
                     {% if request.user.is_authenticated and request.user.is_superuser or request.user.s_moderator %}
-                            <form action="{% url 'delete_book' book.id %}" method="post">
+                            <form action="{% url 'delete_book' book.id %}" method="post" data-confirm="Удалить книгу «{{ book.title }}» из каталога?">
                                 {% csrf_token %}
-                                <button type="submit">Delete</button>
+                                <button type="submit" class="btn-retro-danger">Delete</button>
                             </form>
                         {% endif %}
                     <img class="img_b" src="{{ book.image.url }}" width="78" height="124" style="margin-left:10px;margin-top:10px"
-                         onclick="openModal('{{ book.image.url }}', '{{ book.title }}', '{{ book.genre }}', '{{ book.about|escapejs }}', '{{ book.date }}', '{{ book.pages }}', '{{ book.user.username}}','{{ book.id }}')">
+                         alt="{{ book.title }}" title="{{ book.title }}" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"
+                 onclick="openModal('{{ book.image.url|escapejs }}', '{{ book.title|escapejs }}', '{{ book.genre|escapejs }}', '{{ book.about|escapejs }}', '{{ book.date|escapejs }}', '{{ book.pages }}', '{{ book.user.username|escapejs }}','{{ book.id }}')">
+                 {% if book.id in new_ids %}<span class="sticker-new" aria-label="Новинка">NEW!</span>{% endif %}
                     <div class="container" onmouseover="toggle(this, true)" onmouseout="toggle(this, false)">
-                         <p class="name text">{{ book.title }}</p>
+                         <p class="name text" title="{{ book.title }}">{{ book.title }}</p>
                          <a href="{% url 'basket_add' book.id %}" class="button1 button">Add</a>
                     </div>
                 </div>
@@ -26,13 +29,13 @@
                     {% for num in page_obj.paginator.page_range %}
                         {% if num == page_obj.number or num == page_obj.number|add:-1 or num == page_obj.number|add:1 %}
                             {% if num == page_obj.number %}
-                                <button  class="image-button active">
-                                    <img src="{% static 'main/img/disk2.png' %}" alt="Button Image">
+                                <button  class="image-button active" aria-current="page" aria-label="Страница {{ num }}">
+                                    <img src="{% static 'main/img/disk2.png' %}" alt="">
                                     <span class="badge">{{ num }}</span>
                                 </button>
                             {% else %}
-                                <button class="image-button" onclick="loadPage({{ num }})">
-                                    <img src="{% static 'main/img/disk.png' %}" alt="Button Image">
+                                <button class="image-button" onclick="loadPage({{ num }})" aria-label="Страница {{ num }}">
+                                    <img src="{% static 'main/img/disk.png' %}" alt="">
                                     <span class="badge">{{ num }}</span>
                                 </button>
                             {% endif %}

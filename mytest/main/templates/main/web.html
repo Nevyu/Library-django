@@ -1,12 +1,9 @@
 {% extends 'main/layout.html' %}
 {% load static %}
-{% block heads %}
-<script src="https://unpkg.com/htmx.org@1.9.2"></script>
-<script src="https://unpkg.com/htmx.org/dist/ext/ws.js"></script>
-{% endblock %}
+{% block title %}Home{% endblock %}
 {% block web %}
 <div class="first">
-    <img id="2" src="{% static 'main/img/sky.jpg' %}" style="object-fit: cover; object-position: 0px -140px; display: block;background-size: cover;" width="1200px" height="200px ">
+    <img alt="" src="{% static 'main/img/sky.jpg' %}" style="object-fit: cover; object-position: 0px -140px; display: block;background-size: cover;" width="1200px" height="200px ">
     <span style="margin-left:10px;">NevyuRead</span>
     <span style="margin-left:330px;">Welcome to the abode of the bookworms</span>
 </div>
@@ -25,7 +22,7 @@
             {% endfor %}
         </ul>
     {% else %}
-        <p>Новостей пока нет.</p>
+        <p class="empty-note">Новостей пока нет.</p>
     {% endif %}
     </div>
 </div>
@@ -64,9 +61,11 @@
                     ws-send
                     _="on submit reset() me">
                     {% csrf_token %}
-                    <input class="glass-input" type="text" name="body" placeholder="Введите сообщение" required>
+                    <input class="glass-input" type="text" name="body" placeholder="Введите сообщение" aria-label="Сообщение в чат" maxlength="300" autocomplete="off" required>
                     <button class="glass-button1" style="width:85px;height:45px;" type="submit">Go</button>
                 </form>
+            {% else %}
+                <p class="chat-login"><a href="{% url 'login' %}">Войдите</a>, чтобы писать в чат</p>
             {% endif %}
         </div>
     </div>
@@ -107,6 +106,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     const chatBox = document.getElementById('chat-box');
     const chatForm = document.getElementById('chat_message_form');
+    if (!chatForm) return; // гость: формы чата нет
     const messageInput = chatForm.querySelector('input[name="body"]');
     
     // Debug WebSocket connection

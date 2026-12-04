@@ -68,6 +68,11 @@ def read(request):
     return HttpResponse("<p>Read</p>")
 
 
+def new_book_ids(limit=5):
+    """id последних добавленных книг — для стикера NEW! в каталоге."""
+    return set(BooksMain.objects.order_by('-date').values_list('id', flat=True)[:limit])
+
+
 def catalog(request):
     books_list = BooksMain.objects.all()
     paginator = Paginator(books_list, 12)  # 10 книг на странице
@@ -82,6 +87,7 @@ def catalog(request):
         'last_books': last_books,
         'authors':authors,
         'reviews': reviews,
+        'new_ids': new_book_ids(),
     }
     return render(request, 'main/catalog.html', context)
 
@@ -98,7 +104,7 @@ def basket_remove(request, basket_id):
     return redirect('basket')
 
 
-@login_required(login_url='/login/')  # Требуется авторизация
+@login_required  # Требуется авторизация (LOGIN_URL из settings)
 def add_book(request):
     error = ''
     if request.method == 'POST':
@@ -109,9 +115,9 @@ def add_book(request):
             new_book.save()  # Сохраняем объект
             return redirect('catalog_img')
         else:
-            error = 'Enter true values'
-
-    form = AddBooksForm()
+            error = 'Проверьте поля формы: обложка, название, жанр и число страниц обязательны'
+    else:
+        form = AddBooksForm()
     data = {
         'form': form,
         'error': error,
@@ -119,7 +125,7 @@ def add_book(request):
     return render(request, 'main/add_book.html', data)
 
 
-@login_required(login_url='/login/')  # Требуется авторизация
+@login_required  # Требуется авторизация (LOGIN_URL из settings)
 def add_author(request):
     error = ''
     if request.method == 'POST':
@@ -130,37 +136,48 @@ def add_author(request):
             new_book.save()  # Сохраняем объект
             return redirect('catalog_img')
         else:
-            error = 'Enter true values'
-
-    form = AddAuthorsForm()
+            error = 'Проверьте поля формы и попробуйте ещё раз'
+    else:
+        form = AddAuthorsForm()
     data = {
         'form': form,
         'error': error,
     }
     return render(request, 'main/add_author.html', data)
 
-@login_required(login_url='/login/')  # Требуется авторизация
+@login_required  # Требуется авторизация (LOGIN_URL из settings)
 def basket_view(request):
     # Получаем все товары в корзине для текущего пользователя
     basket_items = Basket.objects.filter(user=request.user)
     count = basket_items.count()
     return render(request, 'main/basket.html', {'data': basket_items, 'count': count})
 
-@login_required(login_url='/login/')  # Требуется авторизация
+@login_required  # Требуется авторизация (LOGIN_URL из settings)
 def basket_add(request, book_id):
     book = get_object_or_404(BooksMain, id=book_id)
 
     if not Basket.objects.filter(user=request.user, product=book).exists():
         Basket.objects.create(user=request.user, product=book)
 
-    return redirect(request.META.get('HTTP_REFERER'))
+    return redirect(request.META.get('HTTP_REFERER') or 'basket')
 
+
+def can_manage_book(user, book):
+    return user.is_authenticated and (
+        user.is_superuser or getattr(user, 's_moderator', False) or book.user_id == user.id
+    )
+
+
+@login_required
 def delete_book(request,book_id):
     book = get_object_or_404(BooksMain, id=book_id)
+    # Удаляем только POST-запросом и только с правами, иначе книгу можно стереть простой ссылкой
+    if request.method != 'POST' or not can_manage_book(request.user, book):
+        return redirect('book_detail', book_id=book.id)
     book.delete()
     return redirect('catalog_img')
 
-@login_required(login_url='/login/')  # Требуется авторизация
+@login_required  # Требуется авторизация (LOGIN_URL из settings)
 def add_news(request):
     error = ''
     if request.method == 'POST':
@@ -171,9 +188,9 @@ def add_news(request):
             add_newss.save()  # Сохраняем объект
             return redirect('home')
         else:
-            error = 'Enter true values'
-
-    news = ForAdminForm()
+            error = 'Проверьте поля формы и попробуйте ещё раз'
+    else:
+        news = ForAdminForm()
     data = {
         'news': news,
         'error': error,
@@ -186,7 +203,7 @@ def reload_books(request):
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
 
-    return render(request, 'main/books_partial.html', {'books': page_obj, 'page_obj': page_obj})
+    return render(request, 'main/books_partial.html', {'books': page_obj, 'page_obj': page_obj, 'new_ids': new_book_ids()})
 
 
 def book_detail(request, book_id):
@@ -213,6 +230,9 @@ def book_detail(request, book_id):
         if rating_obj:
             user_rating = rating_obj.rating
 
+    if request.method == 'POST' and not request.user.is_authenticated:
+        return redirect('login')
+
     if request.method == 'POST':
         form = ReviewForm(request.POST, request.FILES)
         if form.is_valid():
@@ -222,7 +242,7 @@ def book_detail(request, book_id):
             new_rev.save()
             return redirect('book_detail', book_id=book.id)
         else:
-            error = 'Enter true values'
+            error = 'Напишите текст отзыва и выберите категорию'
     else:
         form = ReviewForm()
 
@@ -271,6 +291,7 @@ def big_catalog(request):
         'last_books': last_books,
         'authors':authors,
         'reviews': reviews,
+        'new_ids': new_book_ids(),
     }
     return render(request, 'main/big_catalog.html', context)
 
@@ -282,23 +303,28 @@ def reload_bookss(request):
     context = {
         'books': page_obj,
         'page_obj': page_obj,
+        'new_ids': new_book_ids(),
     }
     return render(request, 'main/partials/book_list_partial.html', context)
 
 @csrf_exempt
-@login_required
 def submit_rating(request, book_id):
+    if not request.user.is_authenticated:
+        return JsonResponse({'success': False, 'error': 'login'}, status=401)
     if request.method == 'POST':
         try:
             user = request.user
             rating = int(request.POST.get('rating'))
+            if not 1 <= rating <= 5:
+                return JsonResponse({'success': False, 'error': 'rating'}, status=400)
             book = get_object_or_404(BooksMain, id=book_id)
             review_obj, created = Rating.objects.get_or_create(user=user, book=book)
             review_obj.rating = rating
             review_obj.save()
 
-            return JsonResponse({'success': True, 'rating': rating})
+            ratings = Rating.objects.filter(book=book)
+            avg = round(ratings.aggregate(Avg('rating'))['rating__avg'] or 0, 2)
+            return JsonResponse({'success': True, 'rating': rating, 'avg': avg, 'count': ratings.count()})
         except Exception as e:
             return JsonResponse({'success': False, 'error': str(e)}, status=500)
-
-    return JsonResponse({'success': False, 'error': 'Invalid method'}, status=400)
+    return JsonResponse({'success': False, 'error': 'method'}, status=405)

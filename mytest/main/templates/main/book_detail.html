@@ -31,29 +31,32 @@
 <div class="book-detail">
     <h1 style="width:300px;height:100px;">{{ book.title }}</h1>
     <div style="width:500px;height:400px; display: flex;flex-wrap: wrap;">
-        <img src="{{ book.image.url }}" alt="{{ book.title }}" width="200" height="300px">
+        <img src="{{ book.image.url }}" alt="Обложка: {{ book.title }}" width="200" height="300">
         <div style="width:600px;height:400px;width:70%;">
-            <p>Название:{{ book.title }}</p>
-            <p>Жанр:{{ book.genre }}</p>
-            <p>Дата добавления: {{ book.date }}</p>
-            <p>Страниц: {{ book.pages }}</p>
-            <p>Добавил: {{book.user}}</p>
-            <div class="dual-rating" data-book-id="{{ book.id }}">
+            <p><span class="meta-label">Название</span> {{ book.title }}</p>
+            <p><span class="meta-label">Жанр</span> {{ book.genre }}</p>
+            <p><span class="meta-label">Добавлена</span> {{ book.date|date:"d.m.Y, H:i" }}</p>
+            <p><span class="meta-label">Страниц</span> {{ book.pages }}</p>
+            <p><span class="meta-label">Добавил</span> {% if book.user %}<a class="meta-link" href="{% url 'user_profile' book.user.username %}">{{ book.user }}</a>{% else %}—{% endif %}</p>
+            <div class="dual-rating" data-book-id="{{ book.id }}" data-auth="{% if user.is_authenticated %}1{% else %}0{% endif %}" role="radiogroup" aria-label="Ваша оценка">
                 {% for i in "12345" %}
                     <div class="star-wrapper">
                         <!-- Золотая звезда — по ней кликают -->
                         <span class="star user {% if user_rating and user_rating >= forloop.counter %}selected{% endif %}"
-                              data-value="{{ forloop.counter }}">&#9733;</span>
+                              data-value="{{ forloop.counter }}" role="radio" tabindex="0"
+                              aria-label="{{ forloop.counter }} из 5"
+                              aria-checked="{% if user_rating == forloop.counter %}true{% else %}false{% endif %}">&#9733;</span>
 
                         <!-- Фиолетовая звезда — поверх, но НЕ мешает клику -->
                         <span class="star average {% if avg_rating and avg_rating >= forloop.counter %}selected{% endif %}"
                               style="pointer-events: none;">&#9733;</span>
                     </div>
                 {% endfor %}
-                <p class="rating-count">({{ avg_rating }})</p>
+                <p class="rating-count" id="ratingAvg">({{ avg_rating }})</p>
 
-                <p style="color:gray;font-size:20px;">{{ sums }} оценок</p>
+                <p style="color:gray;font-size:20px;"><span id="ratingCount">{{ sums }}</span> оценок</p>
             </div>
+            <p class="rating-hint" id="ratingHint" aria-live="polite">{% if not user.is_authenticated %}<a href="{% url 'login' %}?next={{ request.path|urlencode }}">Войдите</a>, чтобы поставить оценку{% elif user_rating %}Ваша оценка: {{ user_rating }}{% else %}Нажмите на звезду, чтобы оценить{% endif %}</p>
             {% if user.is_authenticated %}
                 <a style="text-decoration: none;" href="{% url 'basket_add' book.id %}" class="glass-button1">Add</a>
             {% endif %}
@@ -78,9 +81,7 @@
 
                 <div class="texts">
 
-                    <span style="color:#f6eddd">
-                        {{ error }}
-                    </span><br>
+                    {% if error %}<span class="form-error" role="alert">{{ error }}</span><br>{% endif %}
                     {{form.text}}
                 </div>
             <div class="add_rev_right">
@@ -89,8 +90,8 @@
                     <div class="selection">
                         {{form.category}}
                     </div>
-                    <label class="custom-file-upload">
-                        <input type="file" id="fileInput" name="image">
+                    <label class="custom-file-upload" title="Картинка к отзыву (необязательно)">
+                        <input type="file" id="fileInput" name="image" accept="image/*">
                         <span id="fileName" style="font-size:15px">Файл не выбран</span>
                     </label>
                 </div>
@@ -101,13 +102,15 @@
             </div>
         </form>
     </div>
+{% else %}
+<p class="login-prompt"><a href="{% url 'login' %}?next={{ request.path|urlencode }}">Войдите</a>, чтобы оставить отзыв.</p>
 {% endif %}
 <div class="reviews">
     {% if reviews %}
         {% for item in reviews_with_ratings %}
             {% with review=item.review rating=item.rating %}
                 <div class="review">
-                    <img id="user_img" src="{% if review.user.image %}{{ review.user.image.url }}{% else %}{% static 'main/img/ant.png' %}{% endif %}">
+                    <img id="user_img" alt="" src="{% if review.user.image %}{{ review.user.image.url }}{% else %}{% static 'main/img/ant.png' %}{% endif %}">
                     <p style="margin-right:30px;"><strong><a style="font-size:20px;text-decoration: none;" id="username" href="{% url 'user_profile' review.user %}">{{ review.user.username }}</a></strong> ({{ review.created_at|date:"d M Y" }})<br>
                         {% if rating %}
                             {% for i in "12345" %}
@@ -123,7 +126,7 @@
                     <div class="smt">
                         <p><em>Категория: {{ review.get_category_display }}</em></p>
                         {% if review.image %}
-                            <img src="{{ review.image.url }}" alt="Review Image" style="object-fit:contain;width:600px;height:300px;">
+                            <img src="{{ review.image.url }}" alt="Картинка к отзыву" style="object-fit:contain;width:600px;height:300px;">
                         {% endif %}
                         <p>{{ review.text }}</p>
                     </div>
@@ -131,24 +134,19 @@
             {% endwith %}
     {% endfor %}
     {% else %}
-        <h1 style="margin-top:50px;margin-left:50px;">Отзывов пока нет.</h1>
+        <h1 style="margin-top:50px;margin-left:50px;">Отзывов пока нет. Будьте первым!</h1>
     {% endif %}
 </div>
 </div>
- <div id="deleteModal" class="hidden">
+ <div id="deleteModal" class="hidden" role="dialog" aria-modal="true">
         <div id="modaldelete" class="bg-white p-6 rounded-lg shadow-lg">
             <h2 class="text-xl font-bold mb-4">Удаление книги</h2>
             <p class="mb-4">Вы действительно хотите удалить эту книгу?</p>
             <div style="display: flex;flex-direction: row;">
                 <button onclick="closeDeleteModal()" class="glass-button1">Отмена</button>
-                <form id="deleteForm" method="post">
+                <form id="deleteForm" action="{% url 'delete_book' book.id %}" method="post">
                     {% csrf_token %}
-                    {% if request.user.is_authenticated and request.user.is_superuser or request.user.s_moderator or book.user == request.user %}
-                            <form action="{% url 'delete_book' book.id %}" method="post">
-                                {% csrf_token %}
-                                <button type="submit" class="glass-button1">Delete</button>
-                            </form>
-                    {% endif %}
+                    <button type="submit" class="glass-button1">Delete</button>
                 </form>
             </div>
         </div>
@@ -158,9 +156,39 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 $(document).ready(function () {
-    $('.star.user').on('click', function () {
+    const $stars = $('.star.user');
+
+    function paint(container, value, cls) {
+        container.find('.star.user').each(function () {
+            $(this).toggleClass(cls, $(this).data('value') <= value);
+        });
+    }
+
+    // Подсветка при наведении — видно, какую оценку поставишь
+    $stars.on('mouseenter focus', function () {
+        paint($(this).closest('.dual-rating'), $(this).data('value'), 'hovered');
+    });
+    $('.dual-rating').on('mouseleave', function () {
+        $(this).find('.star.user').removeClass('hovered');
+    });
+    $stars.on('blur', function () {
+        $(this).closest('.dual-rating').find('.star.user').removeClass('hovered');
+    });
+
+    $stars.on('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $(this).trigger('click'); }
+    });
+
+    $stars.on('click', function () {
         const rating = $(this).data('value');
-        const bookId = $(this).closest('.dual-rating').data('book-id');
+        const container = $(this).closest('.dual-rating');
+        const bookId = container.data('book-id');
+        const hint = $('#ratingHint');
+
+        if (String(container.data('auth')) !== '1') {
+            window.location.href = '{% url "login" %}?next=' + encodeURIComponent(window.location.pathname);
+            return;
+        }
 
         $.ajax({
             url: `/submit-rating/${bookId}/`,
@@ -169,24 +197,26 @@ $(document).ready(function () {
             data: { rating: rating },
             success: function (response) {
                 if (response.success) {
-                    // Обновляем класс .selected для золотых звёзд
-                    const container = $(".dual-rating[data-book-id='" + bookId + "']");
+                    paint(container, rating, 'selected');
                     container.find('.star.user').each(function () {
-                        const val = $(this).data('value');
-                        if (val <= rating) {
-                            $(this).addClass('selected');
-                        } else {
-                            $(this).removeClass('selected');
-                        }
+                        $(this).attr('aria-checked', $(this).data('value') === rating ? 'true' : 'false');
                     });
-
-
+                    container.find('.star.average').each(function (i) {
+                        $(this).toggleClass('selected', response.avg >= i + 1);
+                    });
+                    $('#ratingAvg').text('(' + response.avg + ')');
+                    $('#ratingCount').text(response.count);
+                    hint.text('Спасибо! Ваша оценка: ' + rating);
                 } else {
-                    alert("Не удалось сохранить рейтинг.");
+                    hint.text('Не удалось сохранить оценку, попробуйте ещё раз.');
                 }
             },
-            error: function () {
-                alert("Ошибка при отправке рейтинга.");
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    window.location.href = '{% url "login" %}?next=' + encodeURIComponent(window.location.pathname);
+                    return;
+                }
+                hint.text('Ошибка при отправке оценки, попробуйте ещё раз.');
             }
         });
     });
@@ -203,8 +233,6 @@ $(document).ready(function () {
 
 
 function openDeleteModal(bookId) {
-    let deleteForm = document.getElementById('deleteForm');
-    deleteForm.action = `/delete/${bookId}/`;
     document.getElementById('deleteModal').classList.remove('hidden');
 }
 

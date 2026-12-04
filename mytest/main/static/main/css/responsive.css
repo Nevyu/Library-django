@@ -1,0 +1,597 @@
+/* ==========================================================================
+   NevyuRead: адаптивность
+   На экранах от 1240px сайт выглядит как раньше. Ниже фиксированная
+   раскладка на 1200px становится резиновой, на телефонах блоки идут
+   колонкой. Подключается последним (после ux.css).
+   Классы страниц: body.page-<url_name> (page-home, page-catalog_img, ...).
+   ========================================================================== */
+
+/* --- Везде: рамка сайта тянется до своей max-width, а не по содержимому -- */
+.mainpage {
+    width: 100%;
+}
+/* catalog_big.css сдвигал меню на 650px: на экранах уже 1800px оно уезжало */
+.top-side ul.nav-list {
+    margin-left: 0 !important;
+}
+
+/* ==========================================================================
+   Большой каталог (/books/) рассчитан на 1800px: подстраиваем раньше
+   ========================================================================== */
+@media (max-width: 1799px) {
+    .page-books .secondpage {
+        width: 100%;
+    }
+    .page-books .main_books {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+    .page-books .books_2 {
+        width: auto;
+        height: auto;
+        min-height: 900px;
+    }
+}
+@media (max-width: 1499px) {
+    .page-books .left_side_menu {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   Ноутбуки и планшеты: < 1240px
+   ========================================================================== */
+@media (max-width: 1239px) {
+    .top-side {
+        height: auto;
+        min-height: 70px;
+        padding: 8px 6px;
+    }
+
+    /* шапка-баннер на всю ширину вместо фиксированных 1200px */
+    .first img {
+        width: 100% !important;
+        height: 200px;
+    }
+    .first {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 20px;
+        padding: 0 10px;
+    }
+    .first span {
+        width: auto;
+        margin-left: 0 !important;
+    }
+    .first img + span,
+    .first span:first-of-type {
+        flex: 0 0 auto;
+    }
+
+    .secondpage,
+    .secondpage_de {
+        width: 100%;
+        max-width: 100%;
+        flex-wrap: wrap;
+    }
+
+    /* контентные картинки не вылезают за экран */
+    .review img,
+    .blogs img,
+    .add_blogs img {
+        max-width: 100%;
+    }
+    .review .smt img,
+    .blogs .article img {
+        height: auto !important;
+        max-height: 300px;
+    }
+
+    /* --- Главная: абсолютные панели → сетка из трёх колонок ------------- */
+    .page-home main {
+        display: grid;
+        grid-template-columns: minmax(240px, 300px) minmax(0, 1fr) minmax(260px, 300px);
+        grid-template-areas:
+            "first first first"
+            "news  text  chat"
+            "top   text  chat";
+        grid-template-rows: auto auto 1fr;
+        gap: 12px;
+        padding-bottom: 20px;
+    }
+    .page-home main > .first { grid-area: first; }
+    .page-home .leftside { grid-area: news; }
+    .page-home .leftside2 { grid-area: top; }
+    .page-home .between { grid-area: text; }
+    .page-home .chat { grid-area: chat; }
+    .page-home .secondpage,
+    .page-home .secondpage_de {
+        display: none;
+    }
+    .page-home .leftside,
+    .page-home .leftside2,
+    .page-home .chat {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: auto;
+        margin: 0;
+    }
+    .page-home .leftside {
+        margin-left: 10px;
+    }
+    /* «Top book» растягивался по высоте строки сетки: оставляем исходные ~140px */
+    .page-home .leftside2 {
+        margin-left: 10px;
+        height: 140px;
+        align-self: start;
+    }
+    .page-home .chat {
+        margin-right: 10px;
+        height: 510px;
+    }
+    .page-home .ichat {
+        position: absolute;
+        left: 7px;
+        right: 7px;
+        width: auto;
+    }
+    .page-home .chat-container {
+        width: calc(100% + 40px);
+        margin-left: -20px;
+    }
+    .page-home .between {
+        width: auto;
+        margin: 0;
+    }
+
+    /* --- Каталог: правая колонка переносится вниз ----------------------- */
+    .page-catalog_img .secondpage {
+        justify-content: center;
+        gap: 20px;
+    }
+    .page-catalog_img .right_side_catalog {
+        max-width: 100%;
+    }
+
+    /* --- Страница книги -------------------------------------------------- */
+    .page-book_detail .book-detail {
+        width: 100%;
+    }
+    .page-book_detail .reviews {
+        width: 100%;
+        max-width: 900px;
+    }
+    .page-book_detail .below {
+        width: 100%;
+    }
+    /* описание (700px) второй колонкой уходило за правый край: ставим под карточку */
+    .page-book_detail .book-detail {
+        height: auto;
+        flex-wrap: nowrap;
+    }
+    .page-book_detail .des {
+        margin-left: 0;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+    .page-book_detail .below {
+        margin-top: 40px;
+    }
+    /* у блока с обложкой и данными инлайн height:400px: содержимое выше и наезжало на описание */
+    .page-book_detail .book-detail > div[style],
+    .page-book_detail .book-detail > div[style] > div[style] {
+        height: auto !important;
+    }
+    .page-book_detail .book-detail h1 {
+        height: auto !important;
+        margin-bottom: 16px;
+    }
+
+    /* --- Полка ----------------------------------------------------------- */
+    .basket {
+        width: 100%;
+        height: auto;
+    }
+    .downside {
+        height: auto;
+    }
+    div:has(> .search-form) {
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    /* --- Блоги ----------------------------------------------------------- */
+    .blogs_cont {
+        min-width: 0;
+    }
+    .blogs {
+        max-width: 100%;
+    }
+    .add_buttons {
+        margin-left: 20px;
+    }
+
+    /* --- Формы добавления -------------------------------------------------- */
+    .add_blogs {
+        width: auto !important;
+        max-width: 900px;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    .add_blogs .right-side textarea {
+        width: 100%;
+    }
+    .add_blogs .left-side {
+        max-width: 100%;
+    }
+
+    /* --- Вход ------------------------------------------------------------ */
+    .card-body {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    /* --- Профиль: диск с выезжающей формой рассчитан на 1200px,
+           поэтому здесь форма просто стоит под аватаркой ------------------ */
+    .big {
+        width: 100%;
+        margin-left: 0;
+    }
+    .profile_desk {
+        width: 100%;
+        height: auto;
+    }
+    .profile_desk marquee {
+        width: 100% !important;
+        left: 0 !important;
+    }
+    /* огромный ник (200px) масштабируется под ширину экрана */
+    #uName {
+        font-size: clamp(32px, 13vw, 200px);
+        line-height: 1.05;
+    }
+    #hello1 {
+        padding: 0 10px;
+    }
+    #hello1 #pixel2 {
+        width: clamp(40px, 8vw, 100px);
+        height: auto;
+    }
+    .about_img {
+        width: 100%;
+        margin-left: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    .profile_img {
+        width: auto;
+        height: auto;
+        justify-content: center;
+    }
+    #trash {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+    #disks {
+        left: 0;
+        transform: none !important;
+    }
+    #img2 {
+        display: none;
+    }
+    #film {
+        position: static;
+        left: 0;
+        height: auto;
+        justify-content: center;
+    }
+    form.me {
+        width: 700px;
+        max-width: calc(100vw - 32px);
+        height: auto;
+        gap: 12px;
+    }
+
+    /* --- Модалки ----------------------------------------------------------- */
+    #deleteModal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(600px, calc(100vw - 32px));
+        z-index: 1000;
+    }
+}
+
+/* ==========================================================================
+   Планшеты в портрете: < 1000px
+   ========================================================================== */
+@media (max-width: 999px) {
+    /* главная: текст сверху, новости и чат рядом, «Top book» внизу */
+    .page-home main {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+            "first first"
+            "text  text"
+            "news  chat"
+            "top   chat";
+    }
+    .page-home .between {
+        margin: 0 10px;
+        height: auto;
+        max-height: none;
+    }
+
+    /* блоги: записи на всю ширину, кнопка «Add» над ними */
+    .page-de_home .secondpage_de {
+        display: flex;
+        flex-direction: column;
+    }
+    .page-de_home .add_buttons {
+        order: -1;
+        width: auto;
+        margin: 0 0 20px;
+        text-align: center;
+    }
+    .blogs {
+        float: none;
+        width: 100%;
+    }
+
+    /* большой каталог: пагинация сверху, книги на всю ширину */
+    .page-books .between_1 {
+        position: static;
+        width: auto;
+        height: auto;
+        margin-bottom: 70px;
+    }
+    .page-books .books_2 {
+        margin-left: 0;
+        justify-content: center;
+        min-height: 0;
+    }
+    /* пластинки-пагинация: в ряд и поменьше, а не столбиком по 230px */
+    .page-books .between_1 {
+        margin-bottom: 20px;
+    }
+    .page-books .theyare {
+        margin-left: 0;
+        text-align: center;
+    }
+    .page-books #pagination {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 8px !important;
+    }
+    .page-books .image-button1 {
+        left: 0;
+        bottom: 0;
+        background: none;
+    }
+    .page-books .image-button1 img {
+        width: 90px;
+    }
+    .page-books .badge1 {
+        top: 34px;
+        left: 6px;
+    }
+    .page-books .image-button1:hover,
+    .page-books .image-button1:not(:hover) {
+        transform: none;
+    }
+}
+
+/* ==========================================================================
+   Телефоны: < 768px
+   ========================================================================== */
+@media (max-width: 767px) {
+    .mainpage {
+        border-left: 0;
+        border-right: 0;
+    }
+
+    /* навигация: компактнее, переносится в две строки */
+    .top-side .nav-list {
+        justify-content: center;
+        row-gap: 4px;
+    }
+    .top-side .nav-list .li {
+        font-size: 16px;
+        margin-left: 4px;
+        margin-top: 0;
+    }
+    .top-side .nav-list .li img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .first img {
+        height: 120px;
+        object-position: center !important;
+    }
+    .first span {
+        font-size: 16px !important;
+    }
+
+    .secondpage,
+    .secondpage_de {
+        padding: 12px;
+    }
+
+    /* главная: одна колонка */
+    .page-home main {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-template-areas:
+            "first"
+            "text"
+            "news"
+            "top"
+            "chat";
+    }
+    .page-home .leftside,
+    .page-home .leftside2,
+    .page-home .chat,
+    .page-home .between {
+        margin: 0 10px;
+    }
+    .page-home .leftside {
+        height: auto;
+        max-height: none;
+    }
+    .page-home .News {
+        height: auto;
+        max-height: 280px;
+    }
+
+    /* каталог: сетка обложек на всю ширину */
+    .page-catalog_img .books__,
+    .page-catalog_img .books_,
+    .page-catalog_img .right_side_catalog {
+        width: 100%;
+    }
+    .page-catalog_img .books_ {
+        justify-content: center;
+    }
+    /* у карточки фиксированная высота 140px: Delete следующего ряда наезжал на название */
+    .page-catalog_img .book-item {
+        height: auto;
+        margin-bottom: 8px;
+    }
+    .page-catalog_img .authors {
+        width: 100%;
+        margin-left: 0;
+    }
+    .page-catalog_img .books_right {
+        margin: 10px 0 0 !important;
+    }
+    .page-catalog_img .buttons {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* страница книги */
+    .page-book_detail .book-detail {
+        padding: 12px;
+    }
+    .page-book_detail .book-detail h1 {
+        width: auto !important;
+        height: auto !important;
+        font-size: 32px;
+    }
+    .page-book_detail .book-detail > div[style] {
+        width: 100% !important;
+        height: auto !important;
+    }
+    .page-book_detail .book-detail > div[style] > div[style] {
+        width: 100% !important;
+        height: auto !important;
+    }
+    .page-book_detail .dual-rating {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+    .page-book_detail .add_rev {
+        width: 100%;
+    }
+    .page-book_detail .add_rev form {
+        flex-direction: column;
+    }
+    .page-book_detail .texts,
+    .page-book_detail .add_rev_right {
+        width: 100%;
+    }
+    .page-book_detail .add_rev textarea {
+        width: 100% !important;
+    }
+    .page-book_detail .add_rev_right {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 12px;
+        height: auto;
+    }
+    .page-book_detail .selectimg {
+        margin: 0;
+        width: auto;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+    }
+    .page-book_detail .add_rev select {
+        width: auto;
+        min-width: 140px;
+    }
+    .page-book_detail .custom-file-upload {
+        margin-top: 0;
+    }
+    .page-book_detail .review {
+        padding: 12px;
+    }
+
+    /* полка */
+    .search-form {
+        width: auto;
+        margin: 20px 16px 0;
+        flex: 1 1 100%;
+    }
+    .horizontal {
+        padding-left: 0;
+    }
+    .horizontal li {
+        margin-left: 16px;
+    }
+    .downside p {
+        margin: 16px !important;
+        font-size: 22px !important;
+    }
+
+    /* формы добавления: поля друг под другом */
+    .add_blogs {
+        padding: 12px !important;
+        margin-top: 30px !important;
+    }
+    .add_blogs form {
+        width: 100% !important;
+    }
+    .form-container,
+    .title-genre,
+    .pages {
+        flex-direction: column;
+        flex-wrap: wrap;
+    }
+    .add_blogs .left-side {
+        width: 100% !important;
+        height: auto;
+        flex-wrap: wrap;
+    }
+    .add_blogs select {
+        width: 100%;
+    }
+
+    /* профиль */
+    .profile_img img#img1 {
+        width: 220px !important;
+        height: 220px !important;
+    }
+    .info_1 > div {
+        flex-basis: 100%;
+    }
+
+    /* окно книги из каталога: описание под обложкой, а не поверх */
+    .modal-content .dess,
+    #deleteModal .dess {
+        position: static;
+        width: auto;
+    }
+    .modal-content .fdes,
+    .modal-content #modalTitle {
+        max-width: none;
+    }
+}
