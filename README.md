@@ -1,73 +1,84 @@
-# NevyuRead — сайт-библиотека на Django
+# NevyuRead: a Django library site
 
-Пет-проект: онлайн-библиотека с каталогом книг, личной полкой, отзывами и рейтингами, блогами и общим чатом в реальном времени. Оформлен в атмосфере «муравьиной колонии» — по мотивам книг Бернара Вербера.
+An online library with a book catalog, personal bookshelves, reviews and ratings, reader blogs and a real-time chat. The look is a retro, early-web "ant colony" theme inspired by Bernard Werber's novels: a starry background, pixel GIFs and glowing panels.
 
-![Главная страница](docs/screenshots/home.png)
+The site works on desktops, tablets and phones.
 
-## Функционал
+![Home page](docs/screenshots/home.png)
 
-### Главная страница
-- Приветствие и описание сайта.
-- **NevMail** — лента новостей от администрации (раздел *Add news*).
-- **Top book** — книга, которую выбрал администратор.
-- **NevChat** — общий чат в реальном времени на WebSocket (Django Channels). Сообщения отправляются через HTMX без перезагрузки страницы.
+## Features
 
-### Каталог книг
-- Каталог с обложками и пагинацией по 12 книг. Страницы переключаются через HTMX без перезагрузки.
-- Большой каталог (`/books/`) по 27 книг на странице.
-- Блок «Recently added» с последними добавленными книгами.
-- Кнопки *Add book*, *Add author* и *My library*.
+### Home
+- **NevMail**: a news feed from the site admins.
+- **Top book**: the book picked by an admin, in a scrolling ticker.
+- **NevChat**: a shared real-time chat on WebSockets (Django Channels). Messages are sent over HTMX without reloading the page. Guests can read it and see a prompt to log in before writing.
 
-| Каталог | Большой каталог |
+### Catalog
+- Book covers with pagination, 12 books per page. Pages switch over HTMX without reloading.
+- A large catalog at `/books/` with 27 books per page.
+- A **NEW!** sticker on the five most recently added books.
+- A scrolling strip of authors and a "Recently added" ticker.
+- Clicking a cover opens a quick-view card. It closes with Esc or a click outside.
+
+| Catalog | Large catalog |
 |---|---|
-| ![Каталог](docs/screenshots/catalog.png) | ![Большой каталог](docs/screenshots/books.png) |
+| ![Catalog](docs/screenshots/catalog.png) | ![Large catalog](docs/screenshots/books.png) |
 
-### Страница книги
-- Обложка, название, жанр, количество страниц, дата добавления и автор записи.
-- **Рейтинг** от 1 до 5 звёзд: средняя оценка и число оценок. Оценка ставится через AJAX.
-- **Отзывы** с категорией и прикреплённой картинкой. Рядом с отзывом показана оценка автора.
-- Можно добавить книгу на свою полку или удалить её из каталога.
+### Book page
+- Cover, title, genre, page count, date added and who added it.
+- **Rating** from 1 to 5 stars. The stars preview on hover, and the average and number of ratings update instantly after a click. Guests are sent to the login page.
+- **Reviews** with a category and an optional image, plus the author's own rating next to each review.
+- Add the book to your shelf. Its uploader, a moderator or an admin can delete it after a confirmation.
 
-![Страница книги](docs/screenshots/book_detail.png)
+![Book page](docs/screenshots/book_detail.png)
 
-### Добавление книг и авторов
-- Форма добавления книги: обложка, название, категория, жанр, описание и число страниц.
-- Отдельная форма для авторов: фото, жанр, биография, даты жизни.
+### Adding books and authors
+- Book form: cover, title, category, genre, description and page count. If the form has errors, the entered values are kept.
+- A separate form for authors: photo, genre, biography and dates of life.
 
-![Добавление книги](docs/screenshots/add_book.png)
+![Add a book](docs/screenshots/add_book.png)
 
-### Профиль и личная полка
-- Личный профиль с аватаркой, которую можно сменить.
-- **Моя библиотека** — книги, добавленные на полку (корзина), с поиском по названию и счётчиком книг.
-- Свои записи в блоге.
-- Можно смотреть профили и полки других пользователей.
+### Profile and bookshelf
+- A personal profile with an avatar you can change.
+- **My library**: books saved to your shelf, with search by title and a book counter. Long titles are cut with a fade and scroll sideways on hover.
+- A delete mode for removing books from the shelf.
+- Your own blog posts.
+- Other users' profiles and shelves are public.
 
-![Профиль](docs/screenshots/profile.png)
+![Profile](docs/screenshots/profile.png)
 
-### Блоги
-- Записи о книгах с картинкой, жанром и текстом.
-- Аватар и ник автора записи, переход в его профиль.
+### Blogs
+- Posts about books with an image, genre and text.
+- The author's avatar and nickname link to their profile.
 
-![Блоги](docs/screenshots/blogs.png)
+![Blogs](docs/screenshots/blogs.png)
 
-### Регистрация и вход
-- Регистрация: имя, фамилия, ник, email и пароль. Используется своя модель пользователя на основе `AbstractUser`, с аватаркой и флагом модератора.
-- Вход и выход. Закрытые страницы доступны только после авторизации.
+### Sign up and log in
+- Sign-up asks for first name, last name, username, email and password. Errors are shown as a list, the filled-in fields are kept, and you are logged in straight after signing up.
+- The custom user model is based on `AbstractUser` and adds an avatar and a moderator flag.
+- Private pages send you to the login page and bring you back after you log in.
 
-| Вход | Регистрация |
+| Log in | Sign up |
 |---|---|
-| ![Вход](docs/screenshots/login.png) | ![Регистрация](docs/screenshots/registration.png) |
+| ![Log in](docs/screenshots/login.png) | ![Sign up](docs/screenshots/registration.png) |
 
-## Технологии
+### On phones and tablets
+The desktop layout is a fixed 1200px frame. On narrower screens it reflows:
+- **Laptops and tablets:** the home page becomes a three-column grid, and wide blocks shrink to fit.
+- **Phones:** everything stacks into one column, the menu wraps onto two lines, and the profile name shrinks to stay on one line.
+
+![Mobile screens: home, catalog, book page, profile](docs/screenshots/mobile.png)
+
+## Tech stack
 
 - **Python 3.13**, **Django 5.1**
-- **Django Channels** + **Daphne**: WebSocket-чат через ASGI
-- **django-htmx**: подгрузка страниц каталога и чата без перезагрузки
-- **Pillow**: загрузка обложек и аватарок
+- **Django Channels** + **Daphne**: WebSocket chat over ASGI
+- **django-htmx**: catalog pages and chat without page reloads
+- **Pillow**: cover and avatar uploads
 - **SQLite**
-- HTML, CSS, JavaScript, Bootstrap Icons, Google Fonts
+- HTML, CSS, JavaScript, jQuery (ratings), Bootstrap Icons, Google Fonts
 
-## Запуск
+## Getting started
 
 ```bash
 git clone https://github.com/Nevyu/Library-django.git
@@ -78,42 +89,47 @@ python -m venv .venv
 pip install -r requirements.txt
 cd mytest
 python manage.py migrate
-python manage.py seed_demo      # заполнить базу демо-данными
+python manage.py seed_demo      # fill the database with demo data
 python manage.py runserver
 ```
 
-### Демо-данные
+Then open http://127.0.0.1:8000/.
 
-Команда `seed_demo` наполняет пустую базу тестовыми данными: 34 книги с обложками и описаниями, 5 авторов, отзывы и оценки, книжные полки, новости, записи в блогах и сообщения в чате. Все пользователи и сообщения вымышленные. Скриншоты выше сняты на этих данных.
+### Demo data
 
-| Логин | Пароль | Роль |
+`seed_demo` fills an empty database with test content: 34 books with covers and descriptions, 5 authors, reviews and ratings, bookshelves, news, blog posts and chat messages. All users and messages are made up. The screenshots above were taken on this data.
+
+| Username | Password | Role |
 |---|---|---|
-| `librarian` | `demo12345` | администратор (может добавлять новости, есть доступ к `/admin/`) |
-| `anna_reads`, `ant_colony`, `max_scifi`, `lera_books`, `philosopher42` | `demo12345` | обычные пользователи |
+| `librarian` | `demo12345` | admin (can post news, has access to `/admin/`) |
+| `anna_reads`, `ant_colony`, `max_scifi`, `lera_books`, `philosopher42` | `demo12345` | regular users |
 
-Команда работает только с пустой базой. Чтобы начать заново, удалите `mytest/db.sqlite3` и папку `mytest/media/`, затем снова выполните `migrate` и `seed_demo`.
+The command only runs on an empty database. To start over, delete `mytest/db.sqlite3` and the `mytest/media/` folder, then run `migrate` and `seed_demo` again.
 
-### Адреса
+### Useful URLs
 
-- Сайт: http://127.0.0.1:8000/
-- Вход: http://127.0.0.1:8000/lol/login/
-- Регистрация: http://127.0.0.1:8000/lol/registration/
-- Админка: http://127.0.0.1:8000/admin/
+- Site: http://127.0.0.1:8000/
+- Log in: http://127.0.0.1:8000/lol/login/
+- Sign up: http://127.0.0.1:8000/lol/registration/
+- Admin: http://127.0.0.1:8000/admin/
 
-## Структура
+## Project structure
 
 ```
 mytest/
-├── mytest/        # настройки проекта, ASGI (Channels), корневые URL
-├── main/          # каталог, книги, авторы, отзывы, рейтинги, корзина, новости, чат
-│   ├── consumers.py   # WebSocket-обработчик чата
-│   ├── routing.py     # WebSocket-маршруты
-│   ├── management/commands/seed_demo.py  # заполнение базы демо-данными
-│   ├── templates/     # шаблоны страниц и HTMX-партиалы
-│   └── static/        # CSS, картинки, шрифты, обложки книг
-├── description/   # блоги и профили других пользователей
-├── users/         # модель пользователя, регистрация, вход, профиль
+├── mytest/        # project settings, ASGI (Channels), root URLs
+├── main/          # catalog, books, authors, reviews, ratings, shelf, news, chat
+│   ├── consumers.py   # WebSocket chat consumer
+│   ├── routing.py     # WebSocket routes
+│   ├── management/commands/seed_demo.py  # demo data seeder
+│   ├── templates/     # page templates and HTMX partials
+│   └── static/main/css/
+│       ├── main.css        # base retro theme
+│       ├── ux.css          # readability, focus states, buttons, small UX fixes
+│       └── responsive.css  # tablet and phone layouts
+├── description/   # blogs and other users' profiles
+├── users/         # user model, sign-up, login, profile
 └── manage.py
 ```
 
-База `db.sqlite3` и папка `media/` с загруженными файлами в репозиторий не входят (см. `.gitignore`). Они создаются при запуске `migrate` и `seed_demo`.
+The `db.sqlite3` database and the `media/` folder with uploaded files are not in the repository (see `.gitignore`). They are created when you run `migrate` and `seed_demo`.
